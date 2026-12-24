@@ -13,3 +13,5 @@ The programs in `code` need Python 3 with NumPy and SciPy.
 - `figure_data.py` computes the data behind the figures of the symbol and of the coefficient.
 
 To build the paper, run `pdflatex main.tex` twice.
+
+DOI: [10.5281/zenodo.25609159](https://doi.org/10.5281/zenodo.25609159)
