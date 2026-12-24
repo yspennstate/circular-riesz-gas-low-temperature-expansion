@@ -1,0 +1,910 @@
+{
+  "labels": {
+    "def:A": [
+      "2",
+      "5",
+      "section*.18"
+    ],
+    "def:C": [
+      "2",
+      "5",
+      "section*.20"
+    ],
+    "def:D": [
+      "8",
+      "15",
+      "section*.65"
+    ],
+    "def:E": [
+      "2",
+      "5",
+      "section*.21"
+    ],
+    "def:ER": [
+      "8",
+      "16",
+      "section*.67"
+    ],
+    "def:FG": [
+      "8.2",
+      "15",
+      "section*.61"
+    ],
+    "def:G": [
+      "2",
+      "5",
+      "section*.19"
+    ],
+    "def:H34": [
+      "7",
+      "12",
+      "section*.49"
+    ],
+    "def:J": [
+      "4",
+      "8",
+      "section*.34"
+    ],
+    "def:K": [
+      "7",
+      "12",
+      "section*.51"
+    ],
+    "def:L": [
+      "3",
+      "6",
+      "section*.27"
+    ],
+    "def:Pi": [
+      "8",
+      "15",
+      "section*.64"
+    ],
+    "def:Pn": [
+      "4",
+      "7",
+      "section*.32"
+    ],
+    "def:Psi": [
+      "2.1",
+      "5",
+      "section*.22"
+    ],
+    "def:T": [
+      "2",
+      "5",
+      "section*.13"
+    ],
+    "def:Tr": [
+      "4.1",
+      "8",
+      "section*.39"
+    ],
+    "def:W": [
+      "2",
+      "5",
+      "section*.14"
+    ],
+    "def:X": [
+      "2",
+      "5",
+      "section*.16"
+    ],
+    "def:Y": [
+      "2",
+      "5",
+      "section*.15"
+    ],
+    "def:alpha": [
+      "1",
+      "3",
+      "section*.7"
+    ],
+    "def:atheta": [
+      "3",
+      "6",
+      "section*.28"
+    ],
+    "def:b": [
+      "3",
+      "6",
+      "section*.29"
+    ],
+    "def:blocks": [
+      "6",
+      "10",
+      "section*.44"
+    ],
+    "def:chi": [
+      "7",
+      "14",
+      "section*.58"
+    ],
+    "def:cov": [
+      "8",
+      "15",
+      "section*.63"
+    ],
+    "def:cprime": [
+      "6",
+      "11",
+      "section*.48"
+    ],
+    "def:delta": [
+      "4",
+      "7",
+      "section*.31"
+    ],
+    "def:dt": [
+      "2",
+      "5",
+      "section*.12"
+    ],
+    "def:ei": [
+      "4",
+      "9",
+      "section*.41"
+    ],
+    "def:ejn": [
+      "5",
+      "9",
+      "section*.43"
+    ],
+    "def:eps": [
+      "4.1",
+      "9",
+      "section*.40"
+    ],
+    "def:eta": [
+      "2",
+      "6",
+      "section*.24"
+    ],
+    "def:gamma": [
+      "7",
+      "14",
+      "section*.59"
+    ],
+    "def:gaps": [
+      "1",
+      "1",
+      "section*.3"
+    ],
+    "def:gas": [
+      "1",
+      "1",
+      "section*.1"
+    ],
+    "def:gibbs": [
+      "1",
+      "2",
+      "section*.4"
+    ],
+    "def:hess": [
+      "2",
+      "6",
+      "section*.26"
+    ],
+    "def:hjn": [
+      "8",
+      "16",
+      "section*.68"
+    ],
+    "def:hs": [
+      "1",
+      "2",
+      "section*.5"
+    ],
+    "def:kappa": [
+      "7.2",
+      "13",
+      "section*.55"
+    ],
+    "def:l2w": [
+      "7",
+      "12",
+      "section*.52"
+    ],
+    "def:len": [
+      "6",
+      "11",
+      "section*.46"
+    ],
+    "def:logc": [
+      "2",
+      "5",
+      "section*.23"
+    ],
+    "def:mode": [
+      "2",
+      "6",
+      "section*.25"
+    ],
+    "def:mono": [
+      "4",
+      "9",
+      "section*.42"
+    ],
+    "def:mu": [
+      "7.1",
+      "12",
+      "section*.54"
+    ],
+    "def:norms": [
+      "4",
+      "7",
+      "section*.33"
+    ],
+    "def:nu": [
+      "6",
+      "10",
+      "section*.45"
+    ],
+    "def:one": [
+      "2",
+      "5",
+      "section*.17"
+    ],
+    "def:parity": [
+      "8.2",
+      "15",
+      "section*.62"
+    ],
+    "def:phi": [
+      "2",
+      "5",
+      "section*.11"
+    ],
+    "def:prior": [
+      "1",
+      "3",
+      "section*.10"
+    ],
+    "def:psi": [
+      "8",
+      "16",
+      "section*.66"
+    ],
+    "def:rgaps": [
+      "6",
+      "11",
+      "section*.47"
+    ],
+    "def:rho": [
+      "4",
+      "8",
+      "section*.37"
+    ],
+    "def:shift": [
+      "8",
+      "14",
+      "section*.60"
+    ],
+    "def:ul": [
+      "3",
+      "7",
+      "section*.30"
+    ],
+    "def:va": [
+      "7",
+      "12",
+      "section*.50"
+    ],
+    "def:y": [
+      "4",
+      "8",
+      "section*.38"
+    ],
+    "def:zeta": [
+      "7",
+      "13",
+      "section*.57"
+    ],
+    "eq:Ckl": [
+      "7.1",
+      "12",
+      "equation.7.1"
+    ],
+    "eq:Fq": [
+      "5.1",
+      "9",
+      "equation.5.1"
+    ],
+    "eq:Q": [
+      "1.6",
+      "3",
+      "equation.1.6"
+    ],
+    "eq:det": [
+      "1.2",
+      "2",
+      "equation.1.2"
+    ],
+    "eq:energy": [
+      "1.1",
+      "2",
+      "equation.1.1"
+    ],
+    "lem:grad": [
+      "8.1",
+      "14",
+      "theorem.8.1"
+    ],
+    "prop:cov": [
+      "8.2",
+      "15",
+      "theorem.8.2"
+    ],
+    "prop:rec": [
+      "4.1",
+      "8",
+      "theorem.4.1"
+    ],
+    "sec:first": [
+      "7",
+      "12",
+      "section.7"
+    ],
+    "sec:intro": [
+      "1",
+      "1",
+      "section.1"
+    ],
+    "sec:limit": [
+      "6",
+      "10",
+      "section.6"
+    ],
+    "sec:moments": [
+      "2",
+      "5",
+      "section.2"
+    ],
+    "sec:pressure": [
+      "5",
+      "9",
+      "section.5"
+    ],
+    "sec:rec": [
+      "4",
+      "7",
+      "section.4"
+    ],
+    "sec:symbol": [
+      "3",
+      "6",
+      "section.3"
+    ],
+    "sec:var": [
+      "8",
+      "14",
+      "section.8"
+    ],
+    "thm:limit": [
+      "1.2",
+      "3",
+      "theorem.1.2"
+    ],
+    "thm:main": [
+      "1.1",
+      "3",
+      "theorem.1.1"
+    ]
+  },
+  "pdf": "873510ca6fc9460e6373a0edcfa67fe896c0edf82725a3389f6fea679ad8b0d2",
+  "review": {
+    "items": {
+      "64:T@sec:rec": {
+        "reason": "named operator listed in this table row",
+        "row": 43
+      },
+      "64:\\mathsf@sec:var": {
+        "reason": "named operator listed in this table row",
+        "row": 73
+      },
+      "70:C_R": {
+        "reason": "constant whose dependence is shown by its subscripts",
+        "row": 0
+      },
+      "70:C_{11}": {
+        "reason": "covariance of this row or its shift variable",
+        "row": 62
+      },
+      "70:C_{R,q}": {
+        "reason": "constant whose dependence is shown by its subscripts",
+        "row": 0
+      },
+      "70:C_{kk}": {
+        "reason": "covariance of this row or its shift variable",
+        "row": 62
+      },
+      "70:C_{n,r}": {
+        "reason": "constant whose dependence is shown by its subscripts",
+        "row": 0
+      },
+      "70:E_{n_j}": {
+        "reason": "Boltzmann weight or block copy of the excess energy",
+        "row": 3
+      },
+      "70:F_{(0)}": {
+        "reason": "one of the two polynomial norms of this row",
+        "row": 40
+      },
+      "70:F_{(1)}": {
+        "reason": "one of the two polynomial norms of this row",
+        "row": 40
+      },
+      "70:G_{(1)}": {
+        "reason": "one of the two polynomial norms of this row",
+        "row": 40
+      },
+      "70:H_3^2": {
+        "reason": "auxiliary object introduced and used inside a single proof",
+        "row": 0
+      },
+      "70:L^4": {
+        "reason": "standard analytic or set notation used in its usual sense",
+        "row": 0
+      },
+      "70:M^2": {
+        "reason": "explicit power of an index, variable or parameter in a sum or bound",
+        "row": 0
+      },
+      "70:M^{1-s}": {
+        "reason": "explicit power of an index, variable or parameter in a sum or bound",
+        "row": 0
+      },
+      "70:O_m": {
+        "reason": "constant whose dependence is shown by its subscripts",
+        "row": 0
+      },
+      "70:O_{n,R}": {
+        "reason": "constant whose dependence is shown by its subscripts",
+        "row": 0
+      },
+      "70:Q_2": {
+        "reason": "the sum of squares at a particular particle number",
+        "row": 10
+      },
+      "70:Q_3": {
+        "reason": "the sum of squares at a particular particle number",
+        "row": 10
+      },
+      "70:S_{4,3}": {
+        "reason": "a sum of consecutive gaps of this table row drawn in the figure",
+        "row": 2
+      },
+      "70:U_{0,k}": {
+        "reason": "rescaled average or potential at particular indices",
+        "row": 19
+      },
+      "70:U_{i',k}": {
+        "reason": "rescaled average or potential at particular indices",
+        "row": 19
+      },
+      "70:V": {
+        "reason": "weighted average, its index or the exponent power",
+        "row": 38
+      },
+      "70:V_{i',k}^{r+1}": {
+        "reason": "weighted average, its index or the exponent power",
+        "row": 38
+      },
+      "70:V_{i,l}": {
+        "reason": "weighted average, its index or the exponent power",
+        "row": 38
+      },
+      "70:V_{i_m+i,l_m}": {
+        "reason": "weighted average, its index or the exponent power",
+        "row": 38
+      },
+      "70:V_{i_m,l_m}": {
+        "reason": "weighted average, its index or the exponent power",
+        "row": 38
+      },
+      "70:W_1": {
+        "reason": "the block average at a particular length",
+        "row": 17
+      },
+      "70:W_b": {
+        "reason": "the block average at a particular length",
+        "row": 17
+      },
+      "70:W_l": {
+        "reason": "the block average at a particular length",
+        "row": 17
+      },
+      "70:Y_{4,3}": {
+        "reason": "one of the averages of consecutive gaps drawn in the figure",
+        "row": 18
+      },
+      "70:Z_{n_j}": {
+        "reason": "power, derivative or instance built from the Gibbs quantities",
+        "row": 4
+      },
+      "70:\\Sigma^{1/2}": {
+        "reason": "square root of the inverse harmonic interaction",
+        "row": 20
+      },
+      "70:\\beta^2": {
+        "reason": "power, derivative or instance built from the Gibbs quantities",
+        "row": 4
+      },
+      "70:\\beta^j": {
+        "reason": "power, derivative or instance built from the Gibbs quantities",
+        "row": 4
+      },
+      "70:\\beta^{-2}": {
+        "reason": "power, derivative or instance built from the Gibbs quantities",
+        "row": 4
+      },
+      "70:\\beta^{-j}": {
+        "reason": "power, derivative or instance built from the Gibbs quantities",
+        "row": 4
+      },
+      "70:\\beta^{-m-1}": {
+        "reason": "power, derivative or instance built from the Gibbs quantities",
+        "row": 4
+      },
+      "70:\\gamma^3": {
+        "reason": "power of the three particle gap variance",
+        "row": 69
+      },
+      "70:\\lambda_2": {
+        "reason": "value of the restricted sum at this particle number",
+        "row": 67
+      },
+      "70:\\lambda_3": {
+        "reason": "value of the restricted sum at this particle number",
+        "row": 67
+      },
+      "70:\\mathcalH^{-1}": {
+        "reason": "inverse of the Hessian of the potential",
+        "row": 25
+      },
+      "70:\\phi'": {
+        "reason": "derivative, power or instance of the pair potential and weight",
+        "row": 14
+      },
+      "70:\\phi''": {
+        "reason": "derivative, power or instance of the pair potential and weight",
+        "row": 14
+      },
+      "70:\\phi'''": {
+        "reason": "derivative, power or instance of the pair potential and weight",
+        "row": 14
+      },
+      "70:\\phi''''": {
+        "reason": "derivative, power or instance of the pair potential and weight",
+        "row": 14
+      },
+      "70:\\phi^{(q)}": {
+        "reason": "derivative, power or instance of the pair potential and weight",
+        "row": 14
+      },
+      "70:\\phi^{(r+2)}": {
+        "reason": "derivative, power or instance of the pair potential and weight",
+        "row": 14
+      },
+      "70:\\phi_y": {
+        "reason": "auxiliary object introduced and used inside a single proof",
+        "row": 0
+      },
+      "70:\\psi'": {
+        "reason": "auxiliary object introduced and used inside a single proof",
+        "row": 0
+      },
+      "70:\\theta^{-1-s}": {
+        "reason": "explicit power of an index, variable or parameter in a sum or bound",
+        "row": 0
+      },
+      "70:\\theta^{1-s}": {
+        "reason": "explicit power of an index, variable or parameter in a sum or bound",
+        "row": 0
+      },
+      "70:\\theta^{s+1}": {
+        "reason": "explicit power of an index, variable or parameter in a sum or bound",
+        "row": 0
+      },
+      "70:c_1": {
+        "reason": "limit coefficient or derivative of the limiting pressure",
+        "row": 8
+      },
+      "70:c_{1,160}": {
+        "reason": "one coefficient of the finite volume expansion",
+        "row": 7
+      },
+      "70:c_{1,2}": {
+        "reason": "one coefficient of the finite volume expansion",
+        "row": 7
+      },
+      "70:c_{1,3}": {
+        "reason": "one coefficient of the finite volume expansion",
+        "row": 7
+      },
+      "70:c_{1,N}": {
+        "reason": "one coefficient of the finite volume expansion",
+        "row": 7
+      },
+      "70:e": {
+        "reason": "standard analytic or set notation used in its usual sense",
+        "row": 0
+      },
+      "70:e^{-2u}": {
+        "reason": "variable of integration or of a Fourier series inside one argument",
+        "row": 0
+      },
+      "70:e^{-U_t}": {
+        "reason": "rescaled average or potential at particular indices",
+        "row": 19
+      },
+      "70:e^{-\\betaE_N}": {
+        "reason": "Boltzmann weight or block copy of the excess energy",
+        "row": 3
+      },
+      "70:e^{-u}": {
+        "reason": "variable of integration or of a Fourier series inside one argument",
+        "row": 0
+      },
+      "70:g": {
+        "reason": "position or gap of this table row",
+        "row": 2
+      },
+      "70:g_1": {
+        "reason": "position or gap of this table row",
+        "row": 2
+      },
+      "70:g_2": {
+        "reason": "one of the gaps of this table row drawn in the figure",
+        "row": 2
+      },
+      "70:g_i^{-q}": {
+        "reason": "position or gap of this table row",
+        "row": 2
+      },
+      "70:g_y": {
+        "reason": "position or gap of this table row",
+        "row": 2
+      },
+      "70:g_{N-1}": {
+        "reason": "position or gap of this table row",
+        "row": 2
+      },
+      "70:h_{1/2}": {
+        "reason": "the Hessian symbol at one value of s",
+        "row": 5
+      },
+      "70:i'": {
+        "reason": "summation or product index local to its formula",
+        "row": 0
+      },
+      "70:i_{m'}": {
+        "reason": "auxiliary object introduced and used inside a single proof",
+        "row": 0
+      },
+      "70:j^{2-s}": {
+        "reason": "explicit power of an index, variable or parameter in a sum or bound",
+        "row": 0
+      },
+      "70:j^{s-2}": {
+        "reason": "explicit power of an index, variable or parameter in a sum or bound",
+        "row": 0
+      },
+      "70:k^2": {
+        "reason": "summation or product index local to its formula",
+        "row": 0
+      },
+      "70:k^\\delta": {
+        "reason": "weighted average, its index or the exponent power",
+        "row": 38
+      },
+      "70:k^{-(R+2)\\delta}": {
+        "reason": "explicit power of an index, variable or parameter in a sum or bound",
+        "row": 0
+      },
+      "70:k^{-(r+1)\\delta}": {
+        "reason": "explicit power of an index, variable or parameter in a sum or bound",
+        "row": 0
+      },
+      "70:k^{-9/2}": {
+        "reason": "explicit power of an index, variable or parameter in a sum or bound",
+        "row": 0
+      },
+      "70:k^{-s-(R+2)\\delta}": {
+        "reason": "explicit power of an index, variable or parameter in a sum or bound",
+        "row": 0
+      },
+      "70:k^{-s-1}": {
+        "reason": "explicit power of an index, variable or parameter in a sum or bound",
+        "row": 0
+      },
+      "70:k^{-s-2}": {
+        "reason": "explicit power of an index, variable or parameter in a sum or bound",
+        "row": 0
+      },
+      "70:k^{-s}": {
+        "reason": "explicit power of an index, variable or parameter in a sum or bound",
+        "row": 0
+      },
+      "70:k^{s-1}": {
+        "reason": "explicit power of an index, variable or parameter in a sum or bound",
+        "row": 0
+      },
+      "70:l^\\delta": {
+        "reason": "weighted average, its index or the exponent power",
+        "row": 38
+      },
+      "70:l^{1-s}": {
+        "reason": "explicit power of an index, variable or parameter in a sum or bound",
+        "row": 0
+      },
+      "70:l^{s-1}": {
+        "reason": "explicit power of an index, variable or parameter in a sum or bound",
+        "row": 0
+      },
+      "70:l_m^\\delta": {
+        "reason": "weighted average, its index or the exponent power",
+        "row": 38
+      },
+      "70:l_m^{s-1}": {
+        "reason": "explicit power of an index, variable or parameter in a sum or bound",
+        "row": 0
+      },
+      "70:l_{m'}": {
+        "reason": "auxiliary object introduced and used inside a single proof",
+        "row": 0
+      },
+      "70:l_{m'}^\\delta": {
+        "reason": "weighted average, its index or the exponent power",
+        "row": 38
+      },
+      "70:n_1": {
+        "reason": "auxiliary object introduced and used inside a single proof",
+        "row": 0
+      },
+      "70:n_2": {
+        "reason": "the particle number of one block drawn in the figure",
+        "row": 61
+      },
+      "70:o": {
+        "reason": "standard analytic or set notation used in its usual sense",
+        "row": 0
+      },
+      "70:p'": {
+        "reason": "limit coefficient or derivative of the limiting pressure",
+        "row": 8
+      },
+      "70:p_N'": {
+        "reason": "power, derivative or instance built from the Gibbs quantities",
+        "row": 4
+      },
+      "70:p_N''": {
+        "reason": "power, derivative or instance built from the Gibbs quantities",
+        "row": 4
+      },
+      "70:t^2": {
+        "reason": "power of the square root of the temperature",
+        "row": 15
+      },
+      "70:t^j": {
+        "reason": "power of the square root of the temperature",
+        "row": 15
+      },
+      "70:t^r": {
+        "reason": "power of the square root of the temperature",
+        "row": 15
+      },
+      "70:t^{-2}": {
+        "reason": "power of the square root of the temperature",
+        "row": 15
+      },
+      "70:t^{R+1}": {
+        "reason": "power of the square root of the temperature",
+        "row": 15
+      },
+      "70:t^{q-2}": {
+        "reason": "power of the square root of the temperature",
+        "row": 15
+      },
+      "70:target-row-11@def:gas": {
+        "reason": "standard symbols used in their usual sense from the start of the paper",
+        "row": 11
+      },
+      "70:target-row-12@def:gaps": {
+        "reason": "the index letters are introduced in this passage and where they occur",
+        "row": 12
+      },
+      "70:target-row-20@def:A": {
+        "reason": "the symbol is introduced next to this anchor",
+        "row": 20
+      },
+      "70:target-row-26@def:C": {
+        "reason": "this sentence states the convention for constants and their subscripts",
+        "row": 26
+      },
+      "70:target-row-44@prop:rec": {
+        "reason": "the symbol is introduced next to this anchor",
+        "row": 44
+      },
+      "70:target-row-4@def:gibbs": {
+        "reason": "the symbol is introduced next to this anchor",
+        "row": 4
+      },
+      "70:target-row-68@def:chi": {
+        "reason": "the symbol is introduced next to this anchor",
+        "row": 68
+      },
+      "70:target-row-78@lem:grad": {
+        "reason": "the symbol is introduced next to this anchor",
+        "row": 78
+      },
+      "70:target-row-79@prop:cov": {
+        "reason": "the symbol is introduced next to this anchor",
+        "row": 79
+      },
+      "70:v_y": {
+        "reason": "component of the vector field on the simplex",
+        "row": 23
+      },
+      "70:v_y^2": {
+        "reason": "component of the vector field on the simplex",
+        "row": 23
+      },
+      "70:v_{a'}": {
+        "reason": "auxiliary object introduced and used inside a single proof",
+        "row": 0
+      },
+      "70:w_l": {
+        "reason": "derivative, power or instance of the pair potential and weight",
+        "row": 14
+      },
+      "70:x^{-s-1}": {
+        "reason": "explicit power of an index, variable or parameter in a sum or bound",
+        "row": 0
+      },
+      "70:x^{-s}": {
+        "reason": "explicit power of an index, variable or parameter in a sum or bound",
+        "row": 0
+      },
+      "70:x_i": {
+        "reason": "auxiliary object introduced and used inside a single proof",
+        "row": 0
+      },
+      "70:x_{i+2}": {
+        "reason": "auxiliary object introduced and used inside a single proof",
+        "row": 0
+      },
+      "70:y^{-s-R-3}": {
+        "reason": "explicit power of an index, variable or parameter in a sum or bound",
+        "row": 0
+      },
+      "70:y^{-s}": {
+        "reason": "derivative, power or instance of the pair potential and weight",
+        "row": 14
+      },
+      "70:y_1": {
+        "reason": "particle position of this table row at index one",
+        "row": 2
+      },
+      "70:y_2": {
+        "reason": "position or gap of this table row",
+        "row": 2
+      },
+      "70:y_N": {
+        "reason": "position or gap of this table row",
+        "row": 2
+      },
+      "70:z": {
+        "reason": "variable of integration or of a Fourier series inside one argument",
+        "row": 0
+      },
+      "70:z^q": {
+        "reason": "explicit power of an index, variable or parameter in a sum or bound",
+        "row": 0
+      }
+    },
+    "source": "80c992eb118bbbf149681d72d5ede0c3513d3b781951fbca034dc250cbaa8d9c"
+  },
+  "source": "80c992eb118bbbf149681d72d5ede0c3513d3b781951fbca034dc250cbaa8d9c",
+  "version": "1.0"
+}

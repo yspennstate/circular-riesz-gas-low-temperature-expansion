@@ -1,0 +1,987 @@
+\documentclass[11pt]{amsart}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+\usepackage{longtable}
+\makeatletter
+\def\section{\@startsection{section}{1}\z@{.7\linespacing\@plus\linespacing}{.5\linespacing}{\normalfont\large\bfseries\centering}}
+\makeatother
+\usepackage{xurl}
+\usepackage{array}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage{pgfplots}
+\usepgfplotslibrary{fillbetween}
+\pgfplotsset{compat=1.18}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\numberwithin{equation}{section}
+
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\G}{\mathbb{G}}
+\newcommand{\Pb}{\mathbb{P}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\T}{\mathcal{T}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+
+\title[Low-temperature expansion for the circular Riesz gas]{Low-temperature expansion of the pressure of the one-dimensional circular Riesz gas}
+
+\author{Yitzchak Shmalo}
+\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership). Email: \texttt{yitzchak.shmalo@mail.huji.ac.il}.}
+\subjclass[2020]{82B05, 82B21, 60K35}
+\keywords{Riesz gas, long-range interaction, low-temperature expansion, pressure, heat capacity}
+
+\begin{document}
+
+\begin{abstract}
+We consider $N$ particles on a circle of length $N$ with the repulsive pair interaction $\abs{x}^{-s}$, $0<s<1$, which is not summable. We prove that the excess pressure per particle has an asymptotic expansion in powers of the temperature to every order, with coefficients and errors bounded uniformly in $N$. The coefficients converge as $N\to\infty$, and the pressure of the infinite system has the expansion with the limiting coefficients. The coefficient of the first correction to the harmonic approximation is strictly negative, with explicit upper and lower bounds. The energy and the heat capacity per particle have the expansions obtained by differentiating term by term, so the heat capacity approaches its harmonic value from below. The proof is an integration by parts against the harmonic Gaussian measure. It is uniform in $N$ because the inverse of the harmonic interaction, applied to the average of $\ell$ consecutive gaps, has $\ell^1$ norm at most a constant times $\ell^{s-1}$.
+\end{abstract}
+
+\maketitle
+\pagestyle{plain}
+
+\section{Introduction}\label{sec:intro}
+
+\leavevmode\phantomsection\label{def:gas}Fix $0<s<1$. The circular Riesz gas is the system of $N$ particles on a circle of length $N$ whose energy is the sum over ordered pairs of the periodic version of $\abs{x}^{-s}$. Boursier proved near-optimal rigidity estimates and a quantitative central limit theorem for it~\cite{Bou21}, and the decay of correlations and the existence of the infinite-volume process~\cite{Bou22}. Dereudre and Vasseur~\cite{DV23} have studied the microscopic limits of the periodic gas and shown that for every $\beta>0$ there is one which is not number-rigid. Boursier expected the free energy to be smooth, even real analytic, in the inverse temperature $\beta$~\cite[version~1, Section~1.3]{Bou22}. For Riesz gases confined by an external potential, Lebl\'e and Serfaty~\cite{LS17} expanded the free energy to next-to-leading order and so proved that it has a thermodynamic limit. Boursier refers to their work for the existence of the limit that defines the free energy of the circular gas~\cite[version~1, Section~1.3]{Bou22}. Theorem~\ref{thm:limit} below proves the existence of this limit directly on the circle, for large $\beta$, in the normalization used here. For background on Riesz gases see the survey of Lewin~\cite{Lew22}.
+
+At low temperature the particles are close to the equally spaced configuration, and the first approximation is the Gaussian measure given by the second derivative of the energy there. This approximation gives the right constant when the limit $N\to\infty$ is taken before $\beta\to\infty$~\cite{Shm26}. With $p(\beta)$ the excess pressure per particle, defined in Theorem~\ref{thm:limit},
+\[
+ p(\beta)=-\tfrac12\log\beta+C_s+o(1)\qquad(\beta\to\infty),
+\]
+with $C_s$ explicit. The argument there gives no rate. Whether the error is $O(1/\beta)$, as it is for each fixed $N$, is Open problem~2 of~\cite{Shm26}. We prove that it is, and that the expansion continues to every order.
+
+\subsection*{Setting}
+\leavevmode\phantomsection\label{def:gaps}Pin one particle at $y_1=0$, let $0<y_2<\dots<y_N<N$ be the positions of the others, and extend by $y_{i+N}=y_i+N$. Let $g_i=y_{i+1}-y_i$ be the gaps and $S_{i,k}=y_{i+k}-y_i$ for $k\ge1$ (Figure~\ref{fig:setting}). The energy minus that of the equally spaced configuration is~\cite[Section~2]{Shm26}
+\begin{equation}\label{eq:energy}
+ E_N=2\sum_{i=1}^N\sum_{k\ge1}\Bigl(S_{i,k}^{-s}-k^{-s}+sk^{-s-1}(S_{i,k}-k)\Bigr)\ge0 .
+\end{equation}
+The series converges absolutely for fixed $N$, because $\abs{S_{i,k}-k}\le N$. Put
+\[
+ Z_N(\beta)=\int e^{-\beta E_N}\,dy_2\cdots dy_N,\qquad p_N(\beta)=\frac1N\log Z_N(\beta),
+\]
+\phantomsection\label{def:gibbs}and write $\E_\beta$, $\Var_\beta$ for the Gibbs measure $Z_N(\beta)^{-1}e^{-\beta E_N}dy$. Up to a factor that is explicit in $\beta$ and $N$, $Z_N(\beta)$ is the partition function of~\cite{Bou22}; see~\cite[(1)]{Shm26}. \phantomsection\label{def:hs}Let
+\[
+ h_s(\theta)=4s(s+1)\sum_{k\ge1}\frac{1-\cos k\theta}{k^{s+2}},\qquad
+ C_s=\frac12\log(2\pi)-\frac12\int_{-\pi}^{\pi}\log h_s(\theta)\,\frac{d\theta}{2\pi}.
+\]
+The Hessian of $E_N$ in $(y_2,\dots,y_N)$ at the equally spaced configuration has determinant
+\begin{equation}\label{eq:det}
+ D_N=\frac1N\prod_{j=1}^{N-1}h_s(2\pi j/N),
+\end{equation}
+and $\frac1{2N}\bigl((N-1)\log(2\pi)-\log D_N\bigr)\to C_s$ as $N\to\infty$~\cite{Shm26}.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[font=\small]
+\draw (0,0) circle (2);
+\draw[gray,line width=1pt] (90:1.87) -- (90:2.13);
+\draw[gray,line width=1pt] (45:1.87) -- (45:2.13);
+\draw[gray,line width=1pt] (0:1.87) -- (0:2.13);
+\draw[gray,line width=1pt] (-45:1.87) -- (-45:2.13);
+\draw[gray,line width=1pt] (-90:1.87) -- (-90:2.13);
+\draw[gray,line width=1pt] (-135:1.87) -- (-135:2.13);
+\draw[gray,line width=1pt] (-180:1.87) -- (-180:2.13);
+\draw[gray,line width=1pt] (-225:1.87) -- (-225:2.13);
+\fill (90:2) circle (2.2pt);
+\node at (90:1.58) {$y_{1}$};
+\fill (33.75:2) circle (2.2pt);
+\node at (33.75:1.58) {$y_{2}$};
+\fill (6.75:2) circle (2.2pt);
+\node at (6.75:1.58) {$y_{3}$};
+\fill (-54:2) circle (2.2pt);
+\node at (-54:1.58) {$y_{4}$};
+\fill (-87.75:2) circle (2.2pt);
+\node at (-87.75:1.58) {$y_{5}$};
+\fill (-141.75:2) circle (2.2pt);
+\node at (-141.75:1.58) {$y_{6}$};
+\fill (-182.25:2) circle (2.2pt);
+\node at (-182.25:1.58) {$y_{7}$};
+\fill (-216:2) circle (2.2pt);
+\node at (-216:1.58) {$y_{8}$};
+\draw[|-|] (33.75:2.42) arc[start angle=33.75, end angle=6.75, radius=2.42];
+\node at (20.25:2.75) {$g_2$};
+\draw[|-|,thick] (-54:2.42) arc[start angle=-54, end angle=-182.25, radius=2.42];
+\node[anchor=north] at (-118.125:2.55) {$S_{4,3}=3\,Y_{4,3}$};
+\end{tikzpicture}
+\caption{Eight particles on a circle of length $8$. Dots are particles and gray ticks are the equally spaced configuration, with $y_1=0$ at the top and positions increasing clockwise. The gap $g_2$ is one interval, $S_{4,3}$ is the length of three consecutive gaps, and $Y_{4,3}=S_{4,3}/3$ is their average. The sum in \eqref{eq:energy} runs over all starting particles $i$ and all $k\ge1$; for $k\ge N$ the interval goes round the circle.}\label{fig:setting}
+\end{figure}
+
+\subsection*{Results}
+The first theorem gives the expansion for each $N$ with uniform bounds, the second its limit, and the third the first coefficient.
+
+\begin{theorem}\leavevmode\label{thm:main}
+Let $0<s<1$. There are $\beta_0=\beta_0(s)$ and real numbers $c_{j,N}$, $j\ge1$, $N\ge2$, with $\sup_N\abs{c_{j,N}}<\infty$ for each $j$, such that for every $m\ge0$, uniformly in $N\ge2$ and $\beta\ge\beta_0$,
+\begin{align}
+ p_N(\beta)&=\frac{N-1}{2N}\log\frac{2\pi}{\beta}-\frac{\log D_N}{2N}+\sum_{j=1}^m\frac{c_{j,N}}{\beta^j}+O(\beta^{-m-1}),\label{eq:pN}\\
+ \frac{\beta\,\E_\beta E_N}{N}&=\frac{N-1}{2N}+\sum_{j=1}^m\frac{j\,c_{j,N}}{\beta^{j}}+O(\beta^{-m-1}),\label{eq:EN}\\
+ \frac{\beta^2\Var_\beta(E_N)}{N}&=\frac{N-1}{2N}+\sum_{j=1}^m\frac{j(j+1)\,c_{j,N}}{\beta^j}+O(\beta^{-m-1}).\label{eq:VN}
+\end{align}
+The implied constants depend on $s$ and $m$ only.
+\end{theorem}
+
+In words, a cold gas is a Gaussian crystal up to corrections in powers of the temperature, and the corrections per particle are bounded uniformly in the number of particles. We prove \eqref{eq:pN} and \eqref{eq:EN} in Section~\ref{sec:pressure}, and \eqref{eq:VN} in Section~\ref{sec:var}. Theorem~\ref{thm:limit} is proved in Section~\ref{sec:limit} and Theorem~\ref{thm:sign} in Section~\ref{sec:first}. Appendix~\ref{app:notation} lists the notation.
+
+\begin{theorem}\label{thm:limit}
+For $\beta\ge\beta_0$ the limit $p(\beta)=\lim_{N\to\infty}p_N(\beta)$ exists and is finite. For each $j$ the limit $c_j=\lim_{N\to\infty}c_{j,N}$ exists. The function $p$ is continuously differentiable on $(\beta_0,\infty)$, and for every $m\ge0$, as $\beta\to\infty$,
+\[
+ p(\beta)=-\frac12\log\beta+C_s+\sum_{j=1}^m\frac{c_j}{\beta^j}+O(\beta^{-m-1}),\qquad
+ -\beta p'(\beta)=\frac12+\sum_{j=1}^m\frac{j\,c_j}{\beta^j}+O(\beta^{-m-1}).
+\]
+\end{theorem}
+
+The first coefficient is given by an explicit sum. For $k\ge1$ and $h\in\Z$ let $C_{kl}(h)$ be the covariance, under the Gaussian measure of the harmonic approximation, of the averages of the gaps $1,\dots,k$ and $1+h,\dots,l+h$; the exact definition is~\eqref{eq:Ckl}. \phantomsection\label{def:alpha}Put $\alpha=s(s+1)$ and
+\begin{equation}\label{eq:Q}
+ Q_N=2\sum_{k\ge1}k^{-s}C_{kk}(0)^2 .
+\end{equation}
+
+\begin{theorem}\label{thm:sign}
+For every $N\ge2$,
+\begin{equation}\label{eq:c1}
+ c_{1,N}=\frac{\alpha^2(s+2)^2}{3}\sum_{k,l\ge1}k^{-s}l^{-s}\sum_{h=0}^{N-1}C_{kl}(h)^3-\frac{\alpha(s+2)(s+3)}8\,Q_N,
+\end{equation}
+where the sum over $k,l$ converges absolutely, and
+\begin{equation}\label{eq:sign}
+ -\frac{\alpha(s+2)(s+3)}{8}\,Q_N\le c_{1,N}\le-\frac{\alpha(s+2)(s+5)}{24}\,Q_N .
+\end{equation}
+Moreover $\inf_NQ_N>0$ and $\sup_NQ_N<\infty$. In particular $c_1<0$.
+\end{theorem}
+
+By \eqref{eq:VN} the heat capacity per particle, $\beta^2\Var_\beta(E_N)/N$, lies below its harmonic value $(N-1)/(2N)$ for all large $\beta$, uniformly in $N$, by an amount of exact order $1/\beta$.
+
+\subsection*{How the results depend on each other}
+Figure~\ref{fig:deps} shows what the proof of each result uses. Theorem~\ref{thm:limit} uses \eqref{eq:VN}, which is proved later, in Section~\ref{sec:var}; that section does not use Section~\ref{sec:limit}.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[font=\small,x=1cm,y=1cm,
+  box/.style={draw,rounded corners=2pt,align=center,inner sep=3pt},
+  ext/.style={draw,dashed,rounded corners=2pt,align=center,inner sep=3pt},
+  u/.style={-{Latex[length=2mm]},line width=0.5pt},
+  f/.style={-{Latex[length=2mm]},line width=0.5pt,densely dashed}]
+\node[box,text width=4.4cm] (mom) at (-4.9,0) {Lemma~\ref{lem:moments}\\{\footnotesize moments, variance inequality; theorems of Pr\'ekopa, Borell, Brascamp--Lieb}};
+\node[box,text width=3.9cm] (can) at (0.3,0) {Lemma~\ref{lem:cancel}\\{\footnotesize $\Sigma$ on long averages; Fourier analysis only}};
+\node[box,text width=3.9cm] (rec) at (-0.7,-2) {Proposition~\ref{prop:rec}\\{\footnotesize recursion for $\E F(X)$}};
+\node[box,text width=3.9cm] (ee) at (-4.9,-4) {\eqref{eq:pN}, \eqref{eq:EN}\\{\footnotesize pressure and energy; Laplace's method}};
+\node[box,text width=3.9cm] (gr) at (3.2,-4) {Lemma~\ref{lem:grad}\\{\footnotesize sums of translates; also formulas \eqref{eq:J} and \eqref{eq:TM}}};
+\node[box,text width=3.9cm] (cov) at (3.2,-6) {Proposition~\ref{prop:cov}\\{\footnotesize expansion of covariances}};
+\node[box,text width=3.9cm] (vn) at (-0.7,-7.7) {\eqref{eq:VN}\\{\footnotesize heat capacity}};
+\node[box,text width=2.9cm] (ex) at (4.6,-7.7) {Proposition~\ref{prop:exist}\\{\footnotesize existence of $p(\beta)$}};
+\node[box,text width=3.9cm] (lim) at (-0.7,-9.6) {Theorem~\ref{thm:limit}\\{\footnotesize expansion of $p(\beta)$; also the limit $C_s$ stated after \eqref{eq:det}}};
+\node[box,text width=3.6cm] (sgn) at (-5,-9.6) {Theorem~\ref{thm:sign}\\{\footnotesize formula and sign of $c_{1,N}$; Laplace's method; $c_1<0$ uses Theorem~\ref{thm:limit}}};
+\draw[u] (can) -- (rec);
+\draw[u] (can.east) .. controls +(2.0,-0.3) and +(0.6,1.4) .. (gr.north);
+\draw[u] (can.east) .. controls +(4.6,-0.2) and +(2.4,0.9) .. (cov.east);
+\draw[u] (can.south west) .. controls (-2.6,-1.2) and (-6.0,-0.4) .. (-7.4,-2.4) .. controls (-8.4,-5.0) and (-7.6,-8.0) .. (sgn.north west);
+\draw[u] (rec) -- (ee);
+\draw[f] (rec) -- (gr);
+\draw[u] (rec) .. controls +(0.9,-2.2) and +(-1.6,0.5) .. (cov.west);
+\draw[u] (rec) -- (vn);
+\draw[u] (gr) -- (cov);
+\draw[u] (gr.west) .. controls (0.3,-4.9) and (0.5,-6.6) .. (vn.north east);
+\draw[u] (cov) -- (vn);
+\draw[u] (ee) -- (vn);
+\draw[u] (ee) -- (sgn);
+\draw[u] (ee.south east) .. controls +(0.6,-2.0) and +(-1.0,0.9) .. (lim.north west);
+\draw[u] (vn) -- (lim);
+\draw[u] (ex) -- (lim);
+\draw[u] (lim) -- (sgn);
+\end{tikzpicture}
+\caption{What the proof of each result uses; an arrow from one box to another says that the proof of the second uses the first. Theorem~\ref{thm:main} consists of \eqref{eq:pN}, \eqref{eq:EN} and \eqref{eq:VN}. Lemma~\ref{lem:moments} is used by every other result except Lemma~\ref{lem:cancel}, so its arrows are left out. Lemma~\ref{lem:grad} uses, besides Lemmas~\ref{lem:moments} and~\ref{lem:cancel}, only the two formulas shown, from the recursion section (dashed arrow).}\label{fig:deps}
+\end{figure}
+
+\subsection*{Earlier work and method}
+For a fixed number of particles the expansion is Laplace's method. The difficulty is uniformity in $N$. \phantomsection\label{def:prior}Bricmont, Fontaine, Lebowitz and Spencer~\cite{BFLS80} treated the anharmonic crystal on $\Z^d$ with nearest-neighbor interaction $(\phi_x-\phi_y)^2+\lambda(\phi_x-\phi_y)^4$, $\lambda>0$. They proved that the perturbation expansions of the free energy and of the correlation functions are asymptotic, although the harmonic system does not cluster exponentially. With Lieb they proved the same for the plane rotator~\cite{BFLLS81}. For chains of atoms with pair interactions of Lennard-Jones type, Jansen, K\"onig, Schmidt and Theil~\cite{JKST21} treated the free energy at low temperature, with the harmonic term identified for interactions of finite range. Here every pair of particles interacts and the interaction is not summable. On the circle, Touzo, Le Doussal and Schehr~\cite{TLDS25} computed the space-time correlations of the Riesz gas to leading order around the equally spaced configuration. For negative exponents, that is for the periodic pair potential locally $-\abs{x}^a$ with $0<a<1$, Pei~\cite{Pei26} recently bounded the variance of the particle displacements by a quantity of order $\beta^{-1}$, uniformly in the number of particles.
+
+We too expand around the Gaussian measure of the harmonic approximation. In the gap variables the energy \eqref{eq:energy} is a sum over all intervals $(i,k)$ of a convex function of the average gap $Y_{i,k}=S_{i,k}/k$, with weight $2k^{-s}$. The variance of $Y_{i,k}$ is at most $C/(\beta k)$ by the Brascamp--Lieb inequality, and this makes high powers summable in $k$. It does not control the change of a long average under the Gaussian integration by parts. For this we use Lemma~\ref{lem:cancel}. The inverse of the harmonic interaction has a symbol that vanishes at frequency zero like $\abs\theta^{1-s}$, so its kernel sums to zero. Convolved with the uniform average over $\ell$ sites, the kernel has $\ell^1$ norm at most $C\ell^{s-1}$. This is where the long range of the interaction helps. The recursion that results, Proposition~\ref{prop:rec}, gives \eqref{eq:EN} and then \eqref{eq:pN}. For~\eqref{eq:VN} the variance of a sum of $N$ terms has to be expanded with an error $o(N)$, which needs bounds on gradients; this is Section~\ref{sec:var}. The sign of $c_1$ comes from writing the covariances $C_{kl}$ as scalar products of vectors that form a tight frame.
+
+The expansion does not decide whether $p$ is analytic in $\beta$, because we do not track the growth of the constants in $m$.
+
+\section{Notation and moment bounds}\label{sec:moments}
+
+This section fixes the notation and proves the moment bounds and the variance inequality that the later sections use.
+
+\leavevmode\phantomsection\label{def:phi}Throughout, $\phi(y)=y^{-s}$ and $w_k=2k^{-s}$, so that $\phi''(1)=\alpha$, $\phi'''(1)=-\alpha(s+2)$ and $\phi''''(1)=\alpha(s+2)(s+3)$. \phantomsection\label{def:dt}We write $d=N-1$ and $t=\beta^{-1/2}\le1$. \phantomsection\label{def:T}Let $\T=\T_N=\{x\in\R^N:\sum x_i=0\}$, with indices in $\Z/N\Z$, and let $P$ be the orthogonal projection onto $\T$. \phantomsection\label{def:W}For $k\ge1$ let $(W_kx)_i=\frac1k\sum_{r=0}^{k-1}x_{i+r}$. If $k=aN+b$ with $0\le b<N$, then on $\T$
+\begin{equation}\label{eq:wrap}
+ W_k=\frac bk W_b\quad(b\ge1),\qquad W_k=0\quad(b=0).
+\end{equation}
+\leavevmode\phantomsection\label{def:Y}Set $Y_{i,k}=(W_kg)_i=S_{i,k}/k$. Since $\sum_i(Y_{i,k}-1)=0$, \eqref{eq:energy} reads
+\begin{equation}\label{eq:breg}
+ E_N=\sum_{i,k}w_k\bigl[\phi(Y_{i,k})-\phi(1)-\phi'(1)(Y_{i,k}-1)\bigr].
+\end{equation}
+The gaps range over the simplex $\{g_i>0,\ \sum g_i=N\}$. The change of variables from $(y_2,\dots,y_N)$ to $(g_1,\dots,g_{N-1})$ has Jacobian one. The law of $g$ is invariant under cyclic shifts, so $\E g_i=1$. \phantomsection\label{def:X}We use the rescaled variables
+\[
+ X=(g-1)/t\in\T,\qquad U_{i,k}=(W_kX)_i,\qquad Y_{i,k}=1+tU_{i,k}.
+\]
+The density of $X$ on $\T$ is proportional to $e^{-U_t}$, where $U_t(x)=\beta E_N(1+tx)$. \phantomsection\label{def:one}Let
+\[
+ A=\alpha\sum_{k\ge1}w_kW_k^*W_k\ \text{ on }\T,\qquad \Sigma=A^{-1}\ \text{ on }\T,\quad\Sigma\mathbf 1=0 .
+\]
+\leavevmode\phantomsection\label{def:A}The term $k=1$ gives $A\ge2\alpha I$ on $\T$. \phantomsection\label{def:G}Let $\G$ denote the expectation for the centered Gaussian vector $Z\in\T$ with covariance $\Sigma$. \phantomsection\label{def:C}Constants $C$ depend on $s$ and on displayed subscripts, and never on $N$, $\beta$, $i$ or $k$. \phantomsection\label{def:E}Expectations $\E$ are for the law of $X$ at inverse temperature $\beta$, and $\norm\cdot_q$ is the norm of $L^q$ of that law.
+
+\begin{lemma}\label{lem:moments}
+There is $\beta_0=\beta_0(s)\ge1$ such that for every $q\ge1$, all $\beta\ge\beta_0$, $N\ge2$, $i$ and $k$,
+\begin{equation}\label{eq:mom}
+ \norm{U_{i,k}}_q\le C_qk^{-1/2},\qquad \E\bigl(Y_{i,k}^{q}+Y_{i,k}^{-q}\bigr)\le C_q .
+\end{equation}
+The first bound also holds for $(W_kZ)_i$ under $\G$. \phantomsection\label{def:Psi}Let $\Psi$ be a continuously differentiable function of $x$ on the simplex, and let $v=(v_y)$ be a vector field on it with values in $\R^N$ such that $\nabla\Psi=Pv$, with $\Psi$ and $v$ of at most polynomial growth in $g$ and $1/g_1,\dots,1/g_N$. Then
+\begin{equation}\label{eq:BL}
+ \Var(\Psi(X))\le C\sum_{y}\norm{v_y}_4^2 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The bounds are proved in turn. An integration by parts and convexity control the mean deviation of one gap, log-concavity extends this to all moments and also gives the negative moments, and the Brascamp--Lieb inequality gives~\eqref{eq:BL}, from which the bound for averages follows.
+
+\emph{Mean deviation.} The density vanishes at the boundary of the simplex, so integrating the divergence of $(g-1)e^{-\beta E_N}$ gives $\E[(g-1)\cdot\nabla E_N]=d/\beta$. By convexity $E_N\le(g-1)\cdot\nabla E_N$, hence $\E E_N\le d/\beta$. The terms $k=1$ of \eqref{eq:breg} are at least $c\min(\abs{g_i-1}^2,\abs{g_i-1})$, so cyclic invariance gives $\E\min(\abs{g_i-1}^2,\abs{g_i-1})\le Ct^2$. On $\{\abs{g_i-1}\le1\}$ use the Cauchy--Schwarz inequality; altogether $\E\abs{g_i-1}\le Ct+Ct^2\le Ct$. \phantomsection\label{def:logc}The marginals of a log-concave measure are log-concave~\cite{Pre73}, and for a log-concave law $\norm{\xi}_q\le C_q\norm{\xi}_1$~\cite{Bor74}. Hence $\norm{g_i-1}_q\le C_qt$.
+
+\emph{Negative moments.} It suffices to bound $\E g_i^{-q}$ and $\E g_i^q$, since $Y_{i,k}$ is an average of gaps and $y\mapsto y^{\pm q}$ is convex. The second is done. The function $E_N-2\phi(g_i)$ is convex, being a sum of convex and affine functions, so by~\cite{Pre73} \phantomsection\label{def:eta}the density of $g_i$ is $f(x)=e^{-2\beta\phi(x)}\eta(x)$ on $(0,N)$ with $\eta$ log-concave. Also $f$ is log-concave, and it vanishes at $0$ and at $N$. \phantomsection\label{def:mode}Let $r$ be a mode of $f$. If $\beta_0$ is large, $\Pb(\abs{g_i-1}\le\frac1{16})>\frac12$. If $r$ were larger than $2$, then $f$ would be nondecreasing on $(0,2)$, and $[\frac{17}{16},\frac{19}{16}]$ would have at least the mass of $[\frac{15}{16},\frac{17}{16}]$, a contradiction. In the same way $r\ge\frac12$. So $r\in[\frac12,2]$, and $r$ is an interior point of $(0,N)$. At $r$ the number $2\beta\phi'(r)$ is a supergradient of $\log\eta$, so for almost every $x\le r/2$
+\[
+ (\log f)'(x)\ge2\beta\bigl(\phi'(r)-\phi'(x)\bigr)=2\beta s\bigl(x^{-s-1}-r^{-s-1}\bigr)\ge2\beta s(1-2^{-s-1})x^{-s-1}.
+\]
+Since $f$ is nondecreasing on $(0,r)$, $f(r/2)\le2/r\le4$. Integrating from $x$ to $r/2$ gives $f(x)\le4e^{-c\beta x^{-s}}$ for $x<r/4$, with $c=c(s)>0$. Therefore $\E g_i^{-q}\le8^q+4\int_0^{1/2}x^{-q}e^{-cx^{-s}}dx$.
+
+\emph{The variance inequality.} \phantomsection\label{def:hess}Let $\mathcal H$ be the Hessian of $U_t$ on $\T$. Then
+\[
+ u\cdot\mathcal Hu=\sum_{i,k}w_k\phi''(Y_{i,k})(W_ku)_i^2\ge2\sum_y\phi''(g_y)u_y^2\qquad(u\in\T).
+\]
+For $v\in\R^N$ and $u\in\T$ the Cauchy--Schwarz inequality gives
+\[
+ (v\cdot u)^2\le\Bigl(\sum_y\frac{v_y^2}{2\phi''(g_y)}\Bigr)\,u\cdot\mathcal Hu,\qquad\text{so}\qquad Pv\cdot\mathcal H^{-1}Pv\le\frac1{2\alpha}\sum_yv_y^2\,g_y^{s+2}.
+\]
+By the Brascamp--Lieb inequality~\cite{BL76}, which applies on the simplex of gaps because the potential is convex there and tends to $+\infty$ at its boundary, $\Var\Psi\le\E[Pv\cdot\mathcal H^{-1}Pv]$. The Cauchy--Schwarz inequality and the bound on $\E g_y^{2s+4}$ give~\eqref{eq:BL}.
+
+\emph{Averages.} Apply \eqref{eq:BL} to the linear function $U_{i,k}$. By \eqref{eq:wrap} it equals $\frac bk(W_bx)_i$ when $k=aN+b$, $b\ge1$, and the coefficient vector of this form has squared norm $b/k^2\le1/k$. So $\Var U_{i,k}\le C/k$; the mean is zero and the law is log-concave, and \eqref{eq:mom} follows. Under $\G$ the variance is at most $1/(2\alpha k)$ because $A\ge2\alpha I$.
+\end{proof}
+
+\section{The inverse of the harmonic interaction}\label{sec:symbol}
+
+This section shows that $\Sigma$, applied to an average of $\ell$ consecutive sites, has $\ell^1$ norm at most a constant times $\ell^{s-1}$ (Figure~\ref{fig:symbol}).
+
+\leavevmode\phantomsection\label{def:L}Let $L(\theta)=\sum_{k\ge1}(1-\cos k\theta)k^{-s-2}$. The matrix $W_k$ acts on the Fourier mode $e^{i\theta j}$ as a multiplier of squared modulus $\frac{1-\cos k\theta}{k^2(1-\cos\theta)}$, so $A$ has the eigenvalue
+\phantomsection\label{def:atheta}%
+\[
+ a(\theta)=\frac{2\alpha L(\theta)}{1-\cos\theta}\qquad\text{at }\theta=2\pi j/N,\ 1\le j\le N-1 .
+\]
+\leavevmode\phantomsection\label{def:b}Put $b(\theta)=1/a(\theta)$ for $\theta\notin2\pi\Z$ and $b(0)=0$, and $\hat b_j=\int_{-\pi}^{\pi}b(\theta)e^{-ij\theta}\frac{d\theta}{2\pi}$.
+
+\begin{lemma}\label{lem:cancel}
+We have $\abs{\hat b_j}\le C(1+\abs j)^{s-2}$ and $\sum_j\hat b_j=0$. For every $N\ge2$ and $k,l\ge1$,
+\begin{equation}\label{eq:cancel}
+ \sup_i\sum_{i'}\bigl|(\Sigma W_l^*)_{i'i}\bigr|\le Cl^{s-1},\qquad
+ \sup_i\sum_{i'}\bigl|(W_k\Sigma W_l^*)_{i'i}\bigr|\le C\max(k,l)^{s-1}.
+\end{equation}
+\end{lemma}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\pgfplotsset{width=5.9cm,height=5.4cm,every axis/.append style={font=\footnotesize,line width=0.4pt,tick label style={font=\scriptsize},label style={font=\footnotesize},title style={font=\footnotesize}},every axis plot/.append style={black,line width=0.8pt,mark=none}}
+\begin{axis}[name=A,title={(a) $b(\theta)$},xlabel={$\theta$},xmin=0,xmax=3.1416,ymin=0,xtick={0,1.5708,3.1416},xticklabels={$0$,$\pi/2$,$\pi$},legend style={draw=none,fill=none,font=\scriptsize,at={(0.03,0.97)},anchor=north west}]
+\addplot[solid] coordinates {(0,0) (0.01309,0.020689) (0.02618,0.033918) (0.03927,0.045403) (0.05236,0.055926) (0.06545,0.065811) (0.07854,0.075234) (0.09163,0.084301) (0.10472,0.093083) (0.11781,0.10163) (0.1309,0.10999) (0.14399,0.11817) (0.15708,0.12621) (0.17017,0.13413) (0.18326,0.14194) (0.19635,0.14964) (0.20944,0.15726) (0.22253,0.16479) (0.23562,0.17225) (0.24871,0.17965) (0.2618,0.18698) (0.27489,0.19426) (0.28798,0.20149) (0.30107,0.20866) (0.31416,0.2158) (0.32725,0.22289) (0.34034,0.22994) (0.35343,0.23696) (0.36652,0.24394) (0.37961,0.25088) (0.3927,0.2578) (0.40579,0.26469) (0.41888,0.27155) (0.43197,0.27838) (0.44506,0.28519) (0.45815,0.29197) (0.47124,0.29872) (0.48433,0.30546) (0.49742,0.31217) (0.51051,0.31886) (0.5236,0.32553) (0.53669,0.33218) (0.54978,0.33881) (0.56287,0.34543) (0.57596,0.35202) (0.58905,0.35859) (0.60214,0.36515) (0.61523,0.37169) (0.62832,0.37821) (0.64141,0.38471) (0.6545,0.3912) (0.66759,0.39767) (0.68068,0.40412) (0.69377,0.41056) (0.70686,0.41698) (0.71995,0.42338) (0.73304,0.42977) (0.74613,0.43614) (0.75922,0.44249) (0.77231,0.44883) (0.7854,0.45515) (0.79849,0.46145) (0.81158,0.46774) (0.82467,0.47401) (0.83776,0.48027) (0.85085,0.48651) (0.86394,0.49273) (0.87703,0.49893) (0.89012,0.50512) (0.90321,0.51129) (0.9163,0.51744) (0.92939,0.52358) (0.94248,0.5297) (0.95557,0.5358) (0.96866,0.54188) (0.98175,0.54795) (0.99484,0.55399) (1.0079,0.56002) (1.021,0.56603) (1.0341,0.57202) (1.0472,0.578) (1.0603,0.58395) (1.0734,0.58988) (1.0865,0.5958) (1.0996,0.60169) (1.1126,0.60757) (1.1257,0.61342) (1.1388,0.61925) (1.1519,0.62507) (1.165,0.63086) (1.1781,0.63663) (1.1912,0.64238) (1.2043,0.64811) (1.2174,0.65382) (1.2305,0.6595) (1.2435,0.66516) (1.2566,0.6708) (1.2697,0.67642) (1.2828,0.68201) (1.2959,0.68758) (1.309,0.69313) (1.3221,0.69865) (1.3352,0.70415) (1.3483,0.70963) (1.3614,0.71508) (1.3744,0.7205) (1.3875,0.7259) (1.4006,0.73128) (1.4137,0.73662) (1.4268,0.74195) (1.4399,0.74724) (1.453,0.75251) (1.4661,0.75776) (1.4792,0.76297) (1.4923,0.76816) (1.5053,0.77332) (1.5184,0.77846) (1.5315,0.78356) (1.5446,0.78864) (1.5577,0.79369) (1.5708,0.79871) (1.5839,0.8037) (1.597,0.80866) (1.6101,0.81359) (1.6232,0.81849) (1.6362,0.82336) (1.6493,0.8282) (1.6624,0.83301) (1.6755,0.83779) (1.6886,0.84254) (1.7017,0.84725) (1.7148,0.85194) (1.7279,0.85659) (1.741,0.86121) (1.7541,0.86579) (1.7671,0.87035) (1.7802,0.87487) (1.7933,0.87935) (1.8064,0.88381) (1.8195,0.88823) (1.8326,0.89261) (1.8457,0.89697) (1.8588,0.90128) (1.8719,0.90556) (1.885,0.90981) (1.8981,0.91402) (1.9111,0.91819) (1.9242,0.92233) (1.9373,0.92644) (1.9504,0.9305) (1.9635,0.93453) (1.9766,0.93853) (1.9897,0.94248) (2.0028,0.9464) (2.0159,0.95028) (2.029,0.95412) (2.042,0.95793) (2.0551,0.96169) (2.0682,0.96542) (2.0813,0.96911) (2.0944,0.97276) (2.1075,0.97637) (2.1206,0.97995) (2.1337,0.98348) (2.1467,0.98697) (2.1598,0.99042) (2.1729,0.99384) (2.186,0.99721) (2.1991,1.0005) (2.2122,1.0038) (2.2253,1.0071) (2.2384,1.0103) (2.2515,1.0134) (2.2646,1.0166) (2.2776,1.0197) (2.2907,1.0227) (2.3038,1.0257) (2.3169,1.0287) (2.33,1.0316) (2.3431,1.0344) (2.3562,1.0373) (2.3693,1.04) (2.3824,1.0428) (2.3955,1.0455) (2.4085,1.0481) (2.4216,1.0508) (2.4347,1.0533) (2.4478,1.0558) (2.4609,1.0583) (2.474,1.0608) (2.4871,1.0631) (2.5002,1.0655) (2.5133,1.0678) (2.5264,1.07) (2.5394,1.0722) (2.5525,1.0744) (2.5656,1.0765) (2.5787,1.0786) (2.5918,1.0806) (2.6049,1.0826) (2.618,1.0845) (2.6311,1.0864) (2.6442,1.0883) (2.6573,1.0901) (2.6704,1.0918) (2.6834,1.0935) (2.6965,1.0952) (2.7096,1.0968) (2.7227,1.0983) (2.7358,1.0998) (2.7489,1.1013) (2.762,1.1027) (2.7751,1.1041) (2.7882,1.1054) (2.8013,1.1067) (2.8143,1.1079) (2.8274,1.1091) (2.8405,1.1103) (2.8536,1.1114) (2.8667,1.1124) (2.8798,1.1134) (2.8929,1.1143) (2.906,1.1152) (2.9191,1.1161) (2.9322,1.1169) (2.9452,1.1176) (2.9583,1.1183) (2.9714,1.119) (2.9845,1.1196) (2.9976,1.1201) (3.0107,1.1206) (3.0238,1.1211) (3.0369,1.1215) (3.05,1.1219) (3.0631,1.1222) (3.0761,1.1225) (3.0892,1.1227) (3.1023,1.1229) (3.1154,1.123) (3.1285,1.1231) (3.1416,1.1231)};
+\addlegendentry{$s=0.3$}
+\addplot[dashed] coordinates {(0,0) (0.01309,0.024022) (0.02618,0.034728) (0.03927,0.04327) (0.05236,0.050702) (0.06545,0.057433) (0.07854,0.06367) (0.09163,0.069536) (0.10472,0.075111) (0.11781,0.080452) (0.1309,0.085597) (0.14399,0.090578) (0.15708,0.095418) (0.17017,0.10014) (0.18326,0.10474) (0.19635,0.10926) (0.20944,0.11369) (0.22253,0.11804) (0.23562,0.12232) (0.24871,0.12654) (0.2618,0.1307) (0.27489,0.13481) (0.28798,0.13886) (0.30107,0.14288) (0.31416,0.14685) (0.32725,0.15078) (0.34034,0.15467) (0.35343,0.15853) (0.36652,0.16235) (0.37961,0.16615) (0.3927,0.16992) (0.40579,0.17366) (0.41888,0.17737) (0.43197,0.18106) (0.44506,0.18472) (0.45815,0.18836) (0.47124,0.19198) (0.48433,0.19558) (0.49742,0.19916) (0.51051,0.20272) (0.5236,0.20626) (0.53669,0.20978) (0.54978,0.21328) (0.56287,0.21677) (0.57596,0.22024) (0.58905,0.2237) (0.60214,0.22714) (0.61523,0.23056) (0.62832,0.23397) (0.64141,0.23736) (0.6545,0.24074) (0.66759,0.24411) (0.68068,0.24746) (0.69377,0.2508) (0.70686,0.25413) (0.71995,0.25744) (0.73304,0.26074) (0.74613,0.26402) (0.75922,0.2673) (0.77231,0.27056) (0.7854,0.27381) (0.79849,0.27704) (0.81158,0.28027) (0.82467,0.28348) (0.83776,0.28668) (0.85085,0.28986) (0.86394,0.29304) (0.87703,0.2962) (0.89012,0.29936) (0.90321,0.3025) (0.9163,0.30562) (0.92939,0.30874) (0.94248,0.31184) (0.95557,0.31494) (0.96866,0.31802) (0.98175,0.32108) (0.99484,0.32414) (1.0079,0.32719) (1.021,0.33022) (1.0341,0.33324) (1.0472,0.33625) (1.0603,0.33924) (1.0734,0.34223) (1.0865,0.3452) (1.0996,0.34816) (1.1126,0.35111) (1.1257,0.35404) (1.1388,0.35697) (1.1519,0.35988) (1.165,0.36278) (1.1781,0.36566) (1.1912,0.36854) (1.2043,0.3714) (1.2174,0.37425) (1.2305,0.37708) (1.2435,0.3799) (1.2566,0.38271) (1.2697,0.38551) (1.2828,0.38829) (1.2959,0.39106) (1.309,0.39382) (1.3221,0.39656) (1.3352,0.39929) (1.3483,0.402) (1.3614,0.40471) (1.3744,0.40739) (1.3875,0.41007) (1.4006,0.41273) (1.4137,0.41537) (1.4268,0.41801) (1.4399,0.42063) (1.453,0.42323) (1.4661,0.42582) (1.4792,0.42839) (1.4923,0.43095) (1.5053,0.4335) (1.5184,0.43602) (1.5315,0.43854) (1.5446,0.44104) (1.5577,0.44353) (1.5708,0.44599) (1.5839,0.44845) (1.597,0.45089) (1.6101,0.45331) (1.6232,0.45572) (1.6362,0.45811) (1.6493,0.46048) (1.6624,0.46284) (1.6755,0.46519) (1.6886,0.46751) (1.7017,0.46982) (1.7148,0.47212) (1.7279,0.4744) (1.741,0.47665) (1.7541,0.4789) (1.7671,0.48113) (1.7802,0.48334) (1.7933,0.48553) (1.8064,0.48771) (1.8195,0.48986) (1.8326,0.49201) (1.8457,0.49413) (1.8588,0.49624) (1.8719,0.49833) (1.885,0.5004) (1.8981,0.50245) (1.9111,0.50448) (1.9242,0.5065) (1.9373,0.5085) (1.9504,0.51048) (1.9635,0.51244) (1.9766,0.51438) (1.9897,0.51631) (2.0028,0.51821) (2.0159,0.5201) (2.029,0.52197) (2.042,0.52382) (2.0551,0.52565) (2.0682,0.52746) (2.0813,0.52925) (2.0944,0.53103) (2.1075,0.53278) (2.1206,0.53451) (2.1337,0.53623) (2.1467,0.53792) (2.1598,0.5396) (2.1729,0.54125) (2.186,0.54288) (2.1991,0.5445) (2.2122,0.54609) (2.2253,0.54767) (2.2384,0.54922) (2.2515,0.55075) (2.2646,0.55227) (2.2776,0.55376) (2.2907,0.55523) (2.3038,0.55668) (2.3169,0.55811) (2.33,0.55952) (2.3431,0.56091) (2.3562,0.56228) (2.3693,0.56363) (2.3824,0.56495) (2.3955,0.56625) (2.4085,0.56754) (2.4216,0.5688) (2.4347,0.57004) (2.4478,0.57125) (2.4609,0.57245) (2.474,0.57363) (2.4871,0.57478) (2.5002,0.57591) (2.5133,0.57702) (2.5264,0.57811) (2.5394,0.57917) (2.5525,0.58022) (2.5656,0.58124) (2.5787,0.58224) (2.5918,0.58322) (2.6049,0.58417) (2.618,0.5851) (2.6311,0.58601) (2.6442,0.5869) (2.6573,0.58777) (2.6704,0.58861) (2.6834,0.58943) (2.6965,0.59023) (2.7096,0.59101) (2.7227,0.59176) (2.7358,0.59249) (2.7489,0.5932) (2.762,0.59388) (2.7751,0.59454) (2.7882,0.59518) (2.8013,0.5958) (2.8143,0.59639) (2.8274,0.59696) (2.8405,0.59751) (2.8536,0.59803) (2.8667,0.59853) (2.8798,0.59901) (2.8929,0.59946) (2.906,0.59989) (2.9191,0.6003) (2.9322,0.60069) (2.9452,0.60105) (2.9583,0.60139) (2.9714,0.6017) (2.9845,0.60199) (2.9976,0.60226) (3.0107,0.60251) (3.0238,0.60273) (3.0369,0.60293) (3.05,0.6031) (3.0631,0.60326) (3.0761,0.60338) (3.0892,0.60349) (3.1023,0.60357) (3.1154,0.60363) (3.1285,0.60367) (3.1416,0.60368)};
+\addlegendentry{$s=0.5$}
+\addplot[densely dotted] coordinates {(0,0) (0.01309,0.034735) (0.02618,0.042718) (0.03927,0.048563) (0.05236,0.053397) (0.06545,0.057622) (0.07854,0.061433) (0.09163,0.064941) (0.10472,0.068218) (0.11781,0.07131) (0.1309,0.074252) (0.14399,0.077067) (0.15708,0.079776) (0.17017,0.082392) (0.18326,0.084928) (0.19635,0.087394) (0.20944,0.089796) (0.22253,0.092143) (0.23562,0.094439) (0.24871,0.096689) (0.2618,0.098897) (0.27489,0.10107) (0.28798,0.1032) (0.30107,0.1053) (0.31416,0.10738) (0.32725,0.10942) (0.34034,0.11144) (0.35343,0.11343) (0.36652,0.1154) (0.37961,0.11735) (0.3927,0.11928) (0.40579,0.12119) (0.41888,0.12308) (0.43197,0.12495) (0.44506,0.12681) (0.45815,0.12865) (0.47124,0.13048) (0.48433,0.13229) (0.49742,0.13408) (0.51051,0.13587) (0.5236,0.13764) (0.53669,0.1394) (0.54978,0.14114) (0.56287,0.14288) (0.57596,0.14461) (0.58905,0.14632) (0.60214,0.14802) (0.61523,0.14971) (0.62832,0.1514) (0.64141,0.15307) (0.6545,0.15473) (0.66759,0.15639) (0.68068,0.15803) (0.69377,0.15967) (0.70686,0.1613) (0.71995,0.16292) (0.73304,0.16453) (0.74613,0.16613) (0.75922,0.16772) (0.77231,0.16931) (0.7854,0.17089) (0.79849,0.17246) (0.81158,0.17402) (0.82467,0.17558) (0.83776,0.17713) (0.85085,0.17866) (0.86394,0.1802) (0.87703,0.18172) (0.89012,0.18324) (0.90321,0.18475) (0.9163,0.18626) (0.92939,0.18776) (0.94248,0.18925) (0.95557,0.19073) (0.96866,0.1922) (0.98175,0.19368) (0.99484,0.19514) (1.0079,0.19659) (1.021,0.19804) (1.0341,0.19948) (1.0472,0.20092) (1.0603,0.20234) (1.0734,0.20377) (1.0865,0.20518) (1.0996,0.20659) (1.1126,0.20799) (1.1257,0.20938) (1.1388,0.21077) (1.1519,0.21215) (1.165,0.21352) (1.1781,0.21489) (1.1912,0.21625) (1.2043,0.2176) (1.2174,0.21895) (1.2305,0.22028) (1.2435,0.22162) (1.2566,0.22294) (1.2697,0.22426) (1.2828,0.22557) (1.2959,0.22687) (1.309,0.22817) (1.3221,0.22946) (1.3352,0.23074) (1.3483,0.23202) (1.3614,0.23329) (1.3744,0.23455) (1.3875,0.2358) (1.4006,0.23705) (1.4137,0.23829) (1.4268,0.23952) (1.4399,0.24074) (1.453,0.24196) (1.4661,0.24317) (1.4792,0.24438) (1.4923,0.24557) (1.5053,0.24676) (1.5184,0.24794) (1.5315,0.24911) (1.5446,0.25028) (1.5577,0.25144) (1.5708,0.25259) (1.5839,0.25373) (1.597,0.25486) (1.6101,0.25599) (1.6232,0.25711) (1.6362,0.25822) (1.6493,0.25933) (1.6624,0.26042) (1.6755,0.26151) (1.6886,0.26259) (1.7017,0.26366) (1.7148,0.26472) (1.7279,0.26578) (1.741,0.26683) (1.7541,0.26787) (1.7671,0.2689) (1.7802,0.26992) (1.7933,0.27093) (1.8064,0.27194) (1.8195,0.27294) (1.8326,0.27393) (1.8457,0.27491) (1.8588,0.27588) (1.8719,0.27685) (1.885,0.2778) (1.8981,0.27875) (1.9111,0.27969) (1.9242,0.28062) (1.9373,0.28154) (1.9504,0.28245) (1.9635,0.28336) (1.9766,0.28425) (1.9897,0.28514) (2.0028,0.28602) (2.0159,0.28688) (2.029,0.28774) (2.042,0.28859) (2.0551,0.28944) (2.0682,0.29027) (2.0813,0.29109) (2.0944,0.29191) (2.1075,0.29271) (2.1206,0.29351) (2.1337,0.2943) (2.1467,0.29507) (2.1598,0.29584) (2.1729,0.2966) (2.186,0.29735) (2.1991,0.29809) (2.2122,0.29882) (2.2253,0.29954) (2.2384,0.30026) (2.2515,0.30096) (2.2646,0.30165) (2.2776,0.30234) (2.2907,0.30301) (2.3038,0.30367) (2.3169,0.30433) (2.33,0.30497) (2.3431,0.30561) (2.3562,0.30623) (2.3693,0.30685) (2.3824,0.30746) (2.3955,0.30805) (2.4085,0.30864) (2.4216,0.30922) (2.4347,0.30978) (2.4478,0.31034) (2.4609,0.31089) (2.474,0.31142) (2.4871,0.31195) (2.5002,0.31246) (2.5133,0.31297) (2.5264,0.31347) (2.5394,0.31395) (2.5525,0.31443) (2.5656,0.3149) (2.5787,0.31535) (2.5918,0.3158) (2.6049,0.31624) (2.618,0.31666) (2.6311,0.31708) (2.6442,0.31748) (2.6573,0.31788) (2.6704,0.31826) (2.6834,0.31864) (2.6965,0.319) (2.7096,0.31935) (2.7227,0.3197) (2.7358,0.32003) (2.7489,0.32035) (2.762,0.32066) (2.7751,0.32096) (2.7882,0.32125) (2.8013,0.32153) (2.8143,0.3218) (2.8274,0.32206) (2.8405,0.32231) (2.8536,0.32255) (2.8667,0.32278) (2.8798,0.323) (2.8929,0.3232) (2.906,0.3234) (2.9191,0.32359) (2.9322,0.32376) (2.9452,0.32393) (2.9583,0.32408) (2.9714,0.32422) (2.9845,0.32436) (2.9976,0.32448) (3.0107,0.32459) (3.0238,0.32469) (3.0369,0.32478) (3.05,0.32486) (3.0631,0.32493) (3.0761,0.32499) (3.0892,0.32504) (3.1023,0.32508) (3.1154,0.3251) (3.1285,0.32512) (3.1416,0.32512)};
+\addlegendentry{$s=0.8$}
+\end{axis}
+\begin{semilogxaxis}[name=B,at={(A.outer south east)},anchor=outer south west,title={(b) $j^{2-s}|\hat b_j|$},xlabel={$j$},xmin=1,xmax=1000,ymin=0]
+\addplot[solid] coordinates {(1,0.22911) (2,0.14336) (3,0.13146) (4,0.12637) (5,0.12345) (6,0.12153) (7,0.12015) (8,0.1191) (10,0.1176) (12,0.11656) (14,0.11579) (17,0.11495) (20,0.11433) (24,0.11372) (29,0.11317) (35,0.1127) (41,0.11234) (49,0.11199) (59,0.11166) (70,0.1114) (84,0.11115) (100,0.11094) (119,0.11076) (143,0.11058) (170,0.11044) (203,0.11031) (242,0.1102) (289,0.1101) (346,0.11001) (412,0.10993) (492,0.10987) (588,0.10981) (702,0.10976) (838,0.10972) (1000,0.10968)};
+\addplot[dashed] coordinates {(1,0.11548) (2,0.069276) (3,0.061142) (4,0.057292) (5,0.054945) (6,0.053325) (7,0.052123) (8,0.051186) (10,0.049802) (12,0.048815) (14,0.048066) (17,0.04722) (20,0.046585) (24,0.045942) (29,0.045344) (35,0.044811) (41,0.044405) (49,0.043989) (59,0.043597) (70,0.04327) (84,0.042954) (100,0.042679) (119,0.04243) (143,0.042191) (170,0.041987) (203,0.041797) (242,0.041625) (289,0.041468) (346,0.041323) (412,0.041196) (492,0.04108) (588,0.040974) (702,0.040881) (838,0.040798) (1000,0.040726)};
+\addplot[densely dotted] coordinates {(1,0.055152) (2,0.029368) (3,0.023827) (4,0.021071) (5,0.019351) (6,0.018147) (7,0.017244) (8,0.016534) (10,0.015477) (12,0.014714) (14,0.014131) (17,0.013465) (20,0.01296) (24,0.012443) (29,0.011955) (35,0.011514) (41,0.011172) (49,0.010817) (59,0.010476) (70,0.010187) (84,0.0099014) (100,0.0096484) (119,0.0094139) (143,0.0091838) (170,0.0089823) (203,0.0087897) (242,0.008612) (289,0.0084446) (346,0.0082866) (412,0.008144) (492,0.0080091) (588,0.0078836) (702,0.0077685) (838,0.0076627) (1000,0.0075667)};
+\end{semilogxaxis}
+\begin{semilogxaxis}[name=C,at={(B.outer south east)},anchor=outer south west,title={(c) $l^{1-s}\times{}$sum},xlabel={$l$},xmin=1,xmax=1000,ymin=0]
+\addplot[solid] coordinates {(1,1.4541) (2,1.6178) (3,1.6922) (4,1.737) (5,1.7677) (6,1.7904) (8,1.8226) (10,1.8447) (13,1.8679) (16,1.8844) (20,1.9005) (25,1.9151) (32,1.9297) (40,1.9416) (50,1.9524) (63,1.9627) (79,1.9718) (100,1.9805) (126,1.9883) (158,1.9953) (200,2.0019) (251,2.0078) (316,2.0133) (398,2.0183) (501,2.0229) (631,2.0272) (794,2.0311) (1000,2.0348)};
+\addplot[dashed] coordinates {(1,0.81356) (2,0.82391) (3,0.81917) (4,0.81272) (5,0.8065) (6,0.80085) (8,0.79124) (10,0.78344) (13,0.77409) (16,0.7667) (20,0.75886) (25,0.75119) (32,0.74298) (40,0.73584) (50,0.72901) (63,0.72227) (79,0.71603) (100,0.70989) (126,0.70423) (158,0.69904) (200,0.69399) (251,0.68944) (316,0.68515) (398,0.68116) (501,0.67746) (631,0.67402) (794,0.67085) (1000,0.6679)};
+\addplot[densely dotted] coordinates {(1,0.46477) (2,0.40718) (3,0.37454) (4,0.35281) (5,0.33695) (6,0.32469) (8,0.30665) (10,0.29376) (13,0.27978) (16,0.26959) (20,0.25944) (25,0.2501) (32,0.24061) (40,0.23276) (50,0.22553) (63,0.21865) (79,0.21247) (100,0.20656) (126,0.20124) (158,0.19645) (200,0.19186) (251,0.18779) (316,0.18399) (398,0.18046) (501,0.17722) (631,0.1742) (794,0.17141) (1000,0.16881)};
+\end{semilogxaxis}
+\end{tikzpicture}
+\caption{Lemma~\ref{lem:cancel} for $s=0.3$, $0.5$ and $0.8$ (solid, dashed, dotted). (a) The symbol $b$, which is even; it vanishes at $\theta=0$ like $|\theta|^{1-s}$ and has a cusp there. (b) The Fourier coefficients $\hat b_j$ times $j^{2-s}$, computed on the ring of $N=2^{18}$ sites, where they differ from those on $\Z$ by $O(N^{s-2})$; they are negative for the $j\ge1$ shown. (c) The first sum in \eqref{eq:cancel} on the same ring, that is the $\ell^1$ norm of $\Sigma$ applied to an average of $l$ sites, times $l^{1-s}$. The lemma says that the curves in (b) and (c) are bounded.}\label{fig:symbol}
+\end{figure}
+
+\begin{proof}
+Let $0<\abs\theta\le1$. Splitting the sum at $k=1/\abs\theta$ gives $L\le C\abs\theta^{s+1}$, and the terms with $1\le k\abs\theta\le2$ give $L\ge c\abs\theta^{s+1}$. Also $L'(\theta)=\sum\sin(k\theta)k^{-s-1}$ is $O(\abs\theta^s)$ by the same splitting. The series $\sum\cos(k\theta)k^{-s}$ converges locally uniformly on $(0,2\pi)$, and by Abel summation its tail beyond $K$ is at most $CK^{-s}/\abs\theta$; with $K=1/\abs\theta$ this gives $L''(\theta)=O(\abs\theta^{s-1})$. Since $b=(1-\cos\theta)/(2\alpha L)$ and $L>0$ away from $2\pi\Z$, the function $b$ is continuous, twice continuously differentiable away from $2\pi\Z$, and
+\[
+ \abs{b(\theta)}\le C\abs\theta^{1-s},\quad\abs{b'(\theta)}\le C\abs\theta^{-s},\quad\abs{b''(\theta)}\le C\abs\theta^{-1-s}\qquad(0<\abs\theta\le\pi).
+\]
+For $j\ne0$ the part of the integral for $\hat b_j$ over $\abs\theta\le1/\abs j$ is $O(\abs j^{s-2})$. On the rest integrate by parts twice. The boundary terms at $\pm\pi$ cancel by periodicity, those at $\pm1/\abs j$ are $O(\abs j^{s-2})$, and so is $j^{-2}\int_{1/\abs j}^{\pi}\theta^{-1-s}d\theta$. This proves the first claim. The Fourier series converges absolutely, so its sum at $\theta=0$ is $b(0)=0$.
+
+\leavevmode\phantomsection\label{def:ul}Let $u_l$ be the uniform probability on $\{0,\dots,l-1\}\subset\Z$ and $\tau_ju_l$ its translate by $j$. Since $\sum_j\hat b_j=0$, $\hat b*u_l=\sum_j\hat b_j(\tau_ju_l-u_l)$, and
+\[
+ \norm{\hat b*u_l}_{\ell^1(\Z)}\le2\sum_j\abs{\hat b_j}\min(1,\abs j/l)\le Cl^{s-1}.
+\]
+The same holds for the reflected average. The matrix $\Sigma$ is the circulant whose eigenvalues are the values of $b$ at $2\pi j/N$, $0\le j<N$. So its kernel is the periodization of $\hat b$. The kernel of $W_l$ on $\Z/N\Z$ is the periodization of $u_l$ for every $l\ge1$. Periodization does not increase the $\ell^1$ norm. This gives the first bound in \eqref{eq:cancel}. The rows and columns of $W_k$ have $\ell^1$ norm one, and circulants commute, so the second sum is at most $Cl^{s-1}$ and at most $Ck^{s-1}$.
+\end{proof}
+
+\section{A recursion for expectations}\label{sec:rec}
+
+\leavevmode\phantomsection\label{def:delta}We expand $\E F(X)$ in powers of $t$ when $F$ is a polynomial in the averages $U_{i,k}$, with constants that do not depend on $N$. Let
+\[
+ \delta=\min\bigl(\tfrac12,1-s\bigr)>0,\qquad V_{i,k}=k^\delta U_{i,k}.
+\]
+Then
+\begin{equation}\label{eq:delta}
+ s+2\delta>1,\qquad \norm{V_{i,k}}_q\le C_q,\qquad l^\delta\, l^{s-1}\le1 .
+\end{equation}
+By \eqref{eq:wrap}, $\abs{V_{i,k}(x)}\le C_N\abs x$ for all $i,k$. \phantomsection\label{def:Pn}For $n\ge0$ let $\mathcal P_n$ be the space of polynomials on $\T$ of degree at most $n$, \phantomsection\label{def:norms}and for $F\in\mathcal P_n$ let
+\[
+ \norm F_{(0)}=\inf\sum_a\abs{\gamma_a},\qquad
+ \norm F_{(1)}=\inf\sum_a\abs{\gamma_a}\Bigl(1+\sum_{r=1}^{n_a}l_{a,r}^{\delta}\Bigr),
+\]
+where the infimum is over all countable representations $F=\sum_a\gamma_a\prod_{r=1}^{n_a}V_{i_{a,r},l_{a,r}}$ with $n_a\le n$ for which the sum in question is finite. Such series converge absolutely and locally uniformly on $\T$ at fixed $N$, together with all derivatives, since $\mathcal P_n$ has finite dimension. The forms $V_{i,k}$ are linearly dependent, which does no harm. The norms depend on $n$; the degree is always bounded in terms of the quantities displayed. By \eqref{eq:delta} and H\"older's inequality
+\begin{equation}\label{eq:poly}
+ \norm{F(X)}_q+\norm{F(Z)}_{L^q(\G)}\le C_{q,n}\norm F_{(0)} .
+\end{equation}
+
+\leavevmode\phantomsection\label{def:J}For $F\in\mathcal P_n$ define
+\[
+ J_F(x)=\int_0^\infty\Bigl(\G\bigl[F(e^{-u}x+\sqrt{1-e^{-2u}}\,Z)\bigr]-\G F\Bigr)du .
+\]
+Expanding the products, every term that contains $x$ carries a factor $e^{-u}$, and the terms without $x$ are $O(e^{-2u})$ after the subtraction. Gaussian expectations of products of the $V_{i,k}(Z)$ are bounded, and an expectation over $Z$ only removes factors from a monomial. Hence
+\begin{equation}\label{eq:J}
+ \norm{J_F}_{(0)}\le C_n\norm F_{(0)},\qquad\norm{J_F}_{(1)}\le C_n\norm F_{(1)} .
+\end{equation}
+The integrand is the Ornstein--Uhlenbeck semigroup applied to $F$, minus its limit. Differentiating in $u$,
+\begin{equation}\label{eq:OU}
+ F-\G F=x\cdot\nabla J_F-\tr(\Sigma D^2J_F)\qquad\text{on }\T .
+\end{equation}
+This is the generator approach of Stein's method~\cite{Bar90}.
+
+\subsection*{Expansion of the force}
+\leavevmode\phantomsection\label{def:force}For $v\in\T$, by \eqref{eq:breg},
+\[
+ \nabla U_t(x)\cdot v=\frac1t\sum_{i,k}w_k\bigl[\phi'(1+tU_{i,k})-\phi'(1)\bigr](W_kv)_i .
+\]
+The term $\phi'(1)$ may be inserted because $\sum_i(W_kv)_i=0$. \phantomsection\label{def:rho}For $R\ge0$ write
+\begin{equation}\label{eq:rho}
+ \rho_R(u)=\frac1t\Bigl[\phi'(1+tu)-\sum_{r=0}^{R+1}\frac{\phi^{(r+1)}(1)}{r!}(tu)^r\Bigr],\qquad
+ B_r\cdot v=\frac{\phi^{(r+2)}(1)}{(r+1)!}\sum_{i,k}w_kU_{i,k}^{r+1}(W_kv)_i .
+\end{equation}
+Then $B_0=Ax$ and
+\begin{equation}\label{eq:force}
+ \nabla U_t\cdot v=Ax\cdot v+\sum_{r=1}^Rt^rB_r\cdot v+\sum_{i,k}w_k\rho_R(U_{i,k})(W_kv)_i .
+\end{equation}
+By Taylor's formula with integral remainder, and since every point between $1$ and $y$ is at least $\min(1,y)$,
+\begin{equation}\label{eq:rhobound}
+ \abs{\rho_R(u)}\le C_Rt^{R+1}\abs u^{R+2}\bigl(1+y^{-s-R-3}\bigr),\qquad
+ \abs{\rho_R'(u)}\le C_Rt^{R+1}\abs u^{R+1}\bigl(1+y^{-s-R-3}\bigr),
+\end{equation}
+where \phantomsection\label{def:y}$y=1+tu>0$.
+By Lemma~\ref{lem:moments}, H\"older's inequality and $\delta\le\frac12$,
+\begin{equation}\label{eq:rhoLq}
+ \norm{\rho_R(U_{i,k})}_q\le C_{R,q}t^{R+1}k^{-(R+2)\delta},\qquad\norm{\rho'_R(U_{i,k})}_q\le C_{R,q}t^{R+1}k^{-(R+1)\delta} .
+\end{equation}
+
+\begin{proposition}\label{prop:rec}
+\leavevmode\phantomsection\label{def:Tr}For $F\in\mathcal P_n$ and $r\ge1$ let $T_rF=B_r\cdot\Sigma\nabla J_F$. Then $T_rF$ has degree at most $n+r$ and
+\begin{equation}\label{eq:T0}
+ \norm{T_rF}_{(0)}\le C_{n,r}\norm F_{(0)} .
+\end{equation}
+For every $R\ge0$
+\begin{equation}\label{eq:rec}
+ \E F(X)=\G F-\sum_{r=1}^Rt^r\,\E[(T_rF)(X)]+O_{n,R}\bigl(t^{R+1}\norm F_{(0)}\bigr).
+\end{equation}
+Consequently there are numbers $a_j(F)$, not depending on $\beta$, with $a_0(F)=\G F$ and $\abs{a_j(F)}\le C_{n,j}\norm F_{(0)}$, such that
+\begin{equation}\label{eq:exp}
+ \E F(X)=\sum_{j=0}^Rt^ja_j(F)+O_{n,R}\bigl(t^{R+1}\norm F_{(0)}\bigr).
+\end{equation}
+\phantomsection\label{def:eps}If $F(-x)=\varepsilon F(x)$ with $\varepsilon=\pm1$, then $a_j(F)=0$ unless $(-1)^j=\varepsilon$.
+\end{proposition}
+
+\begin{proof}
+The gradient of $V_{i,l}$ on $\T$ is $l^\delta PW_l^*e_i$, where \phantomsection\label{def:ei}$e_i$ is the $i$-th unit vector of $\R^N$. \phantomsection\label{def:mono}For a monomial $M=\prod_{m}V_{i_m,l_m}$,
+\begin{equation}\label{eq:TM}
+ B_r\cdot\Sigma\nabla M=\frac{\phi^{(r+2)}(1)}{(r+1)!}\sum_m\sum_{k,i'}\frac{w_k\,l_m^\delta}{k^{(r+1)\delta}}\,(W_k\Sigma W_{l_m}^*)_{i'i_m}\,V_{i',k}^{r+1}\prod_{m'\ne m}V_{i_{m'},l_{m'}} .
+\end{equation}
+By \eqref{eq:cancel} and \eqref{eq:delta}, for each $k$ the absolute coefficients have a sum over $i'$ of at most $Ck^{-s-(r+1)\delta}$. This is summable in $k$ since $r\ge1$ and $s+2\delta>1$. With \eqref{eq:J} this proves \eqref{eq:T0}.
+
+The density $e^{-U_t}$ vanishes with all its derivatives, faster than any power of the gaps, at the boundary of the simplex. Integrating by parts on $\T$ gives $\E[\tr(\Sigma D^2J_F)]=\E[\nabla U_t\cdot\Sigma\nabla J_F]$. On $\T$, $x\cdot\nabla J_F=Ax\cdot\Sigma\nabla J_F$. So \eqref{eq:OU} yields
+\[
+ \E F-\G F=-\E\bigl[(\nabla U_t-Ax)\cdot\Sigma\nabla J_F\bigr],
+\]
+and \eqref{eq:force} gives \eqref{eq:rec} with the error $\E\sum_{i,k}w_k\rho_R(U_{i,k})(W_k\Sigma\nabla J_F)_i$. For a monomial of $J_F$ this is bounded as in \eqref{eq:TM}, with $k^{-(r+1)\delta}V^{r+1}$ replaced by $\rho_R$. By \eqref{eq:rhoLq} and H\"older's inequality it is at most $C\,t^{R+1}\sum_kk^{-s-(R+2)\delta}$ times the coefficient, which is finite for $R\ge0$.
+
+Apply \eqref{eq:rec} to $F$ to order $R$, then to each $T_rF$ to order $R-r$, and so on. This gives \eqref{eq:exp} with $a_j(F)=-\sum_{r=1}^ja_{j-r}(T_rF)$ for $j\ge1$. If $F$ has parity $\varepsilon$, then so does $J_F$, and $T_rF$ has parity $(-1)^r\varepsilon$. So $a_j(F)$ is a combination of Gaussian expectations of polynomials of parity $(-1)^j\varepsilon$, which gives the last claim.
+\end{proof}
+
+\section{The energy and the pressure}\label{sec:pressure}
+
+We apply Proposition~\ref{prop:rec} to the energy per particle and integrate the result in $\beta$.
+
+\begin{proof}[Proof of \eqref{eq:pN} and \eqref{eq:EN}]
+For $q\ge2$ let
+\begin{equation}\label{eq:Fq}
+ F_q=\frac{\phi^{(q)}(1)}{q!}\sum_{k\ge1}w_kU_{0,k}^q,\qquad\norm{F_q}_{(0)}\le C_q\sum_kk^{-s-q\delta}<\infty .
+\end{equation}
+By \eqref{eq:breg}, cyclic invariance and Taylor's formula with the remainder estimated as in \eqref{eq:rhoLq},
+\[
+ \frac{\beta\,\E_\beta E_N}{N}=\frac{\E U_t}N=\sum_{q=2}^{R+2}t^{q-2}\,\E F_q+O_R(t^{R+1}).
+\]
+Expand each $\E F_q$ by Proposition~\ref{prop:rec}. The coefficient of $t^{q-2+j}$ that comes from $a_j(F_q)$ vanishes unless $q+j$ is even, so only even powers of $t$ occur. The constant term is $\G F_2=\frac1{2N}\G[Z\cdot AZ]=\frac d{2N}$. With $R=2m+1$ this is
+\begin{equation}\label{eq:EE}
+ \frac{\beta\,\E_\beta E_N}N=\frac d{2N}+\sum_{j=1}^m\frac{e_{j,N}}{\beta^j}+O_m(\beta^{-m-1}),\qquad\sup_N\abs{e_{j,N}}<\infty .
+\end{equation}
+\phantomsection\label{def:ejn}Set $c_{j,N}=e_{j,N}/j$. Since $p_N'=-\E_\beta E_N/N$, the derivative of $p_N(\beta)-\frac d{2N}\log\frac{2\pi}\beta$ is $-\sum_{j\le m}e_{j,N}\beta^{-j-1}+O(\beta^{-m-2})$. For fixed $N$ it tends to $-\frac1{2N}\log D_N$ as $\beta\to\infty$ by Laplace's method, because $E_N$ is convex with its unique minimum at the equally spaced configuration. Integrating from $\beta$ to $\infty$ gives \eqref{eq:pN} with a constant that does not depend on $N$.
+\end{proof}
+
+\section{The thermodynamic limit}\label{sec:limit}
+
+This section proves that $p_N$ converges and then deduces Theorem~\ref{thm:limit}.
+
+\begin{proposition}\label{prop:exist}
+For every $\beta\ge\beta_0$ the limit $p(\beta)=\lim_Np_N(\beta)$ exists and is finite.
+\end{proposition}
+
+\begin{proof}
+The idea is to join circles with about $M$ particles into one large circle and to compare the energies. Fix $\beta\ge\beta_0$; constants in this proof may depend on $\beta$. The integral of $e^{-\beta E_N}$ over $g_1,\dots,g_{N-1}$ increases if we keep only the terms $k=1$, $i<N$ of \eqref{eq:breg} and drop the constraint on $\sum g_i$. Hence $p_N\le C$. We show that for every $M\ge2$
+\begin{equation}\label{eq:super}
+ \liminf_{N\to\infty}p_N\ge p_M-CM^{-s}.
+\end{equation}
+Taking the limit superior over $M$ then proves the proposition; the limit is finite because $p_N\le C$ and the right side of \eqref{eq:super} is finite.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[font=\small]
+\draw (1.9,3.55) circle (0.62);
+\draw[fill=white,line width=0.7pt] ($(1.9,3.55)+(90:0.62)+(-2.4pt,-2.4pt)$) rectangle ++(4.8pt,4.8pt);
+\fill ($(1.9,3.55)+(18:0.62)$) circle (1.8pt);
+\fill ($(1.9,3.55)+(-103.5:0.62)$) circle (1.8pt);
+\fill ($(1.9,3.55)+(-189:0.62)$) circle (1.8pt);
+\node[anchor=west] at (2.62,3.55) {$n_{1}=4$};
+\draw (6.2,3.55) circle (0.62);
+\draw[fill=white,line width=0.7pt] ($(6.2,3.55)+(90:0.62)+(-2.4pt,-2.4pt)$) rectangle ++(4.8pt,4.8pt);
+\fill ($(6.2,3.55)+(3.6:0.62)$) circle (1.8pt);
+\fill ($(6.2,3.55)+(-46.8:0.62)$) circle (1.8pt);
+\fill ($(6.2,3.55)+(-129.6:0.62)$) circle (1.8pt);
+\fill ($(6.2,3.55)+(-205.2:0.62)$) circle (1.8pt);
+\node[anchor=west] at (6.92,3.55) {$n_{2}=5$};
+\draw (10.5,3.55) circle (0.62);
+\draw[fill=white,line width=0.7pt] ($(10.5,3.55)+(90:0.62)+(-2.4pt,-2.4pt)$) rectangle ++(4.8pt,4.8pt);
+\fill ($(10.5,3.55)+(-22.5:0.62)$) circle (1.8pt);
+\fill ($(10.5,3.55)+(-99:0.62)$) circle (1.8pt);
+\fill ($(10.5,3.55)+(-162:0.62)$) circle (1.8pt);
+\node[anchor=west] at (11.22,3.55) {$n_{3}=4$};
+\node[anchor=west] at (-0.3,4.65) {Independent blocks, each cut at its pinned particle (square)};
+\draw[-{Latex[length=2.5mm]},line width=0.7pt] (6.2,2.82) -- (6.2,2.25);
+\fill[gray!22] (0,-0.2) rectangle (3.72,0.2);
+\fill[gray!7] (3.72,-0.2) rectangle (8.37,0.2);
+\fill[gray!22] (8.37,-0.2) rectangle (12.09,0.2);
+\draw (0,0) -- (12.09,0);
+\fill (0.744,0) circle (1.8pt);
+\fill (1.9995,0) circle (1.8pt);
+\fill (2.883,0) circle (1.8pt);
+\fill (4.836,0) circle (1.8pt);
+\fill (5.487,0) circle (1.8pt);
+\fill (6.5565,0) circle (1.8pt);
+\fill (7.533,0) circle (1.8pt);
+\fill (9.5325,0) circle (1.8pt);
+\fill (10.323,0) circle (1.8pt);
+\fill (10.974,0) circle (1.8pt);
+\draw[fill=white,line width=0.7pt] (0,0) +(-2.4pt,-2.4pt) rectangle +(2.4pt,2.4pt);
+\draw[fill=white,line width=0.7pt] (12.09,0) +(-2.4pt,-2.4pt) rectangle +(2.4pt,2.4pt);
+\draw[fill=white,line width=0.8pt] (3.72,0) circle (2.8pt);
+\draw[fill=white,line width=0.8pt] (8.37,0) circle (2.8pt);
+\node[below] at (0,-0.22) {$0$};
+\node[below] at (3.72,-0.22) {$n_1$};
+\node[below] at (8.37,-0.22) {$n_1+n_2$};
+\node[below] at (12.09,-0.22) {$N$};
+\draw[thick] (4.836,0.59) -- (4.836,0.75) -- (6.5565,0.75) -- (6.5565,0.59);
+\node[above] at (5.69625,0.73) {(i)};
+\draw[thick] (7.533,0.59) -- (7.533,0.75) -- (9.5325,0.75) -- (9.5325,0.59);
+\node[above] at (8.53275,0.73) {(ii)};
+\draw[thick] (1.9995,0.59) -- (1.9995,0.75) -- (3.72,0.75) -- (3.72,0.59);
+\node[above] at (2.85975,0.73) {(iii)};
+\node[anchor=west] at (-0.3,1.6) {Placed one after the other on the circle of length $N$ (drawn cut at $0$)};
+\draw[densely dashed,gray] (3.37,-0.65) -- (2,-1.55);
+\draw[densely dashed,gray] (4.07,-0.65) -- (10.19,-1.55);
+\draw (1.6,-2.0) -- (10.59,-2.0);
+\draw[line width=3pt] (3.755,-2.0) -- (7.85,-2.0);
+\draw (3.755,-2.22) -- (3.755,-1.78);
+\draw (7.85,-2.22) -- (7.85,-1.78);
+\fill (2,-2.0) circle (2.2pt);\fill (10.19,-2.0) circle (2.2pt);
+\draw[fill=white,line width=0.8pt] (5.51,-2.0) circle (3pt);
+\node[below] at (3.755,-2.2) {midpoint};\node[below] at (7.85,-2.2) {midpoint};
+\node[above] at (5.51,-1.92) {seam at $n_1$};
+\draw[<->] (2,-2.75) -- node[fill=white] {$\gamma$} (10.19,-2.75);
+\draw[<->] (3.755,-3.3) -- node[fill=white] {$\gamma/2$} (7.85,-3.3);
+\end{tikzpicture}
+\caption{The configuration with law $\nu$, for $M=4$ and three blocks (drawn for the picture; the proof takes $N\ge M^2$). The pinned particles of the blocks become seams at $n_1$ and $n_1+n_2$ (circles). Every seam except the one at $0$ is moved to a uniform point of the thick interval between the midpoints to its two neighbors, of length $\gamma/2$, hence the factor $2/\gamma$ in the density of $\nu$. In the energy difference of the proof an interval (i) inside one block is bounded by $E_{n_j}$, an interval (ii) has a seam in its interior and no end at a moved seam, and an interval (iii) has an end at a moved seam.}\label{fig:glue}
+\end{figure}
+
+\phantomsection\label{def:blocks}Let $N\ge M^2$ and write $N=n_1+\dots+n_a$ with $n_j\in\{M,M+1\}$ and fewer than $M$ of the $n_j$ equal to $M+1$. Take independent configurations, the $j$-th from the Gibbs measure at $\beta$ on the circle of length $n_j$ with $n_j$ particles, cut at its pinned particle. Place them one after the other on the circle of length $N$ (Figure~\ref{fig:glue}). The pinned particles become particles at the deterministic points $n_1+\dots+n_j$, which we call the \emph{seams}. Keep the seam at $0$, and move each of the other $a-1$ seam particles to an independent uniform point of the interval whose ends are the midpoints between it and its two neighbors. \phantomsection\label{def:nu}Let $\nu$ be the law of the resulting configuration of $N$ particles with a particle at $0$. It has the density
+\[
+ \prod_{j=1}^a\frac{e^{-\beta E_{n_j}}}{Z_{n_j}(\beta)}\prod_{\text{moved seams}}\frac2{\gamma},
+\]
+where $\gamma$ is the distance between the two neighbors of the seam particle and $E_{n_j}$ is the energy of the $j$-th block before the seams are moved. Jensen's inequality gives $\log Z_N\ge-\beta\E_\nu E_N-\E_\nu\log\frac{d\nu}{dy}$, that is,
+\begin{equation}\label{eq:gibbs}
+ \log Z_N(\beta)\ge\sum_j\log Z_{n_j}(\beta)-\beta\,\E_\nu\Bigl[E_N-\sum_jE_{n_j}\Bigr]+\sum_{\text{moved seams}}\E_\nu\log\frac\gamma2 .
+\end{equation}
+By \eqref{eq:mom} for circles of length $M$ and $M+1$, $\E_\nu\log(\gamma/2)\ge-\E_\nu(2/\gamma)\ge-C$.
+
+It remains to bound the energy difference by $CaM^{1-s}$. Consider the summand of \eqref{eq:energy} for an interval $(i,k)$ on the circle of length $N$, \phantomsection\label{def:len}and write $S$ for its length and $S^\circ$ for its length before the seam particles are moved. Intervals with neither end at a moved seam that lie in one block contribute at most $\sum_jE_{n_j}$, because their terms occur in $E_{n_j}$ and all other terms of $E_{n_j}$ are nonnegative. If both ends are the same particle, then $S=k$ and the term is zero. For the other intervals we use
+\begin{equation}\label{eq:bterm}
+ S^{-s}-k^{-s}+sk^{-s-1}(S-k)\le Ck^{-s-2}(S-k)^2\bigl(1+(k/S)^{s+2}\bigr).
+\end{equation}
+
+\phantomsection\label{def:rgaps}The number $S^\circ-k$ is the difference of the displacements of the two end particles from their positions in the equally spaced configuration. For each end this displacement equals, up to sign, the sum of $g-1$ over the $r$ gaps between that end and the nearest seam inside the interval, where $r\le\min(k,M+1)$. By \eqref{eq:mom} its $L^4$ norm is at most $Cr^{1/2}$. Hence $\norm{S^\circ-k}_{L^4(\nu)}\le C\min(k,M)^{1/2}$. Moreover $\norm{k/S^\circ}_{L^q(\nu)}\le C_q$. Indeed, if the interval contains a full block, then its two incomplete blocks have at most $2M$ gaps together, so the full blocks have at least $k/3$ gaps, and their length is deterministic. Otherwise it consists of at most two parts, each a set of consecutive gaps of one block, and one of them has at least $k/2$ gaps, so \eqref{eq:mom} applies to it.
+
+\emph{Intervals containing a seam in their interior, with no end at a moved seam.} Here $S=S^\circ$, and by \eqref{eq:bterm} the expected term is at most $Ck^{-s-2}\min(k,M)$. For given $k$ there are at most $Ca\min(k,M)$ such intervals, because at most $k$ of them contain a given seam and there are $N\le a(M+1)$ intervals of $k$ gaps. The total is at most
+\[
+ Ca\sum_{k\ge1}\min(k,M)^2k^{-s-2}\le CaM^{1-s}.
+\]
+
+\emph{Intervals with an end at a moved seam.} For each $k$ there are at most two per seam. Each end moves by at most half of the adjacent gap. If it moves inwards, this gap lies in the interval, and since $M\ge2$ the gaps at the two ends are different. So $S\ge S^\circ/2$, and $\norm{S-S^\circ}_{L^4(\nu)}\le C$. By \eqref{eq:bterm} the expected term is at most $Ck^{-s-2}(1+\min(k,M))\le Ck^{-s-1}$, and the total is at most $Ca$.
+
+Insert these bounds in \eqref{eq:gibbs}, divide by $N$ and let $N\to\infty$ with $M$ fixed. Then $a/N\to1/M$ and the fewer than $M$ blocks of length $M+1$ do not contribute, which gives \eqref{eq:super}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:limit}]
+Let $(c_1,\dots,c_m)$ and $(c_1',\dots,c_m')$ be limits of $(c_{1,N},\dots,c_{m,N})$\phantomsection\label{def:cprime} along two sequences of $N$. By \eqref{eq:pN}, Proposition~\ref{prop:exist} and the convergence of $\frac1{2N}(d\log2\pi-\log D_N)$ to $C_s$, both sums $\sum_jc_j\beta^{-j}$ and $\sum_jc'_j\beta^{-j}$ differ from $p(\beta)+\frac12\log\beta-C_s$ by $O(\beta^{-m-1})$ for $\beta\ge\beta_0$. Letting $\beta\to\infty$ gives $c_j=c'_j$ for $j\le m$. The sequences are bounded, so they converge, and the expansion of $p$ follows.
+
+By \eqref{eq:EN} and \eqref{eq:VN} with $m=0$, $\beta p_N'(\beta)$ and $\beta^2p_N''(\beta)=\beta^2\Var_\beta(E_N)/N$ are bounded uniformly in $N$ and $\beta\ge\beta_0$. So the $p_N'$ are locally uniformly bounded and equicontinuous. Every limit point is the derivative of $p$, hence $p$ is continuously differentiable and $p_N'\to p'$. The second expansion follows from \eqref{eq:EN}.
+\end{proof}
+
+\section{The first coefficient}\label{sec:first}
+
+This section proves Theorem~\ref{thm:sign}, compares the formula for $c_{1,N}$ with numerical integration, and works out one example.
+
+For $k,l\ge1$ and $h\in\Z/N\Z$ put
+\begin{equation}\label{eq:Ckl}
+ C_{kl}(h)=\G\bigl[(W_kZ)_0(W_lZ)_h\bigr]=\bigl(W_k\Sigma W_l^*\bigr)_{0h}.
+\end{equation}
+
+\begin{proof}[Proof of Theorem~\ref{thm:sign}]
+\emph{The formula.} \phantomsection\label{def:H34}At fixed $N$ let
+\[
+ H_3=\phi'''(1)\sum_{i,k}w_k(W_kZ)_i^3,\qquad H_4=\phi''''(1)\sum_{i,k}w_k(W_kZ)_i^4 .
+\]
+These are the third and fourth derivatives of $E_N$ at the equally spaced configuration in the direction $Z$, and the sums converge absolutely by \eqref{eq:wrap}. Laplace's method gives
+\[
+ c_{1,N}=\frac1N\Bigl(\frac{\G H_3^2}{72}-\frac{\G H_4}{24}\Bigr);
+\]
+the coefficients in \eqref{eq:pN} are determined by $p_N$ at fixed $N$, so this is the same number. By Wick's formula $\G H_4=3N\phi''''(1)\sum_kw_kC_{kk}(0)^2=3N\phi''''(1)Q_N$. For jointly Gaussian centered $\xi,\eta$,
+\[
+ \G[\xi^3\eta^3]=6\,\G[\xi\eta]^3+9\,\G[\xi^2]\,\G[\eta^2]\,\G[\xi\eta].
+\]
+The second part disappears from $\G H_3^2$, because $\sum_hC_{kl}(h)=\G[(W_kZ)_0\sum_h(W_lZ)_h]=0$. Thus
+\[
+ \G H_3^2=6N\phi'''(1)^2\sum_{k,l}w_kw_l\sum_hC_{kl}(h)^3,
+\]
+and \eqref{eq:c1} follows. For the absolute convergence, uniformly in $N$, use $\abs{C_{kl}(h)}\le C(kl)^{-1/2}$ and \eqref{eq:cancel}:
+\begin{equation}\label{eq:dom}
+ \sum_h\abs{C_{kl}(h)}^3\le\frac C{kl}\max(k,l)^{s-1}.
+\end{equation}
+
+\emph{The bounds on $Q_N$.} We have $Q_N\le C\sum_kk^{-s-2}$. The term $k=1$ gives $Q_N\ge2C_{11}(0)^2$ with $C_{11}(0)=\frac1N\sum_{j=1}^{N-1}b(2\pi j/N)$. This is positive for every $N\ge2$ and converges to $\int b\,\frac{d\theta}{2\pi}>0$.
+
+\emph{The sign.} \phantomsection\label{def:va}Index the intervals by $a=(i,k)$, with weight $w_a=w_k$, and let $v_a=\Sigma^{1/2}W_k^*e_i\in\T$. Then $\langle v_a,v_{a'}\rangle$ are the covariances \eqref{eq:Ckl}, and
+\begin{equation}\label{eq:frame}
+ \sum_aw_a\,v_av_a^*=\Sigma^{1/2}\Bigl(\sum_kw_kW_k^*W_k\Bigr)\Sigma^{1/2}=\frac1\alpha I\qquad\text{on }\T .
+\end{equation}
+\leavevmode\phantomsection\label{def:K}Let
+\[
+ K=\sum_{a,a'}w_aw_{a'}\langle v_a,v_{a'}\rangle^3=\Bigl\|\sum_aw_a\,v_a\otimes v_a\otimes v_a\Bigr\|^2\ge0,
+\]
+so that $K=N\sum_{k,l}w_kw_l\sum_hC_{kl}(h)^3$. \phantomsection\label{def:l2w}By \eqref{eq:frame} the map $f\mapsto\sum_aw_af_av_a$ from $\ell^2(w)$ to $\T$ has squared norm $1/\alpha$, and the same is true of $f\mapsto\sum_aw_a\,v_a\otimes f_a$ for $f$ with values in $\T\otimes\T$. \phantomsection\label{def:fa}With $f_a=v_a\otimes v_a$,
+\[
+ K\le\frac1\alpha\sum_aw_a\norm{v_a}^4=\frac{NQ_N}\alpha .
+\]
+Since $c_{1,N}=\frac{\phi'''(1)^2}{12N}K-\frac{\phi''''(1)}8Q_N$, the bounds $0\le K\le NQ_N/\alpha$ give the lower bound in \eqref{eq:sign} and
+\[
+ c_{1,N}\le\alpha(s+2)Q_N\Bigl(\frac{s+2}{12}-\frac{s+3}8\Bigr)=-\frac{\alpha(s+2)(s+5)}{24}\,Q_N .\qedhere
+\]
+\end{proof}
+
+\begin{remark}
+The bounds \eqref{eq:dom} and $C_{kk}(0)\le C/k$ do not depend on $N$, and for fixed $k,l$ the kernel $C_{kl}$ is the periodization of the absolutely summable kernel with symbol $b(\theta)\mu_k(\theta)\overline{\mu_l(\theta)}$, where \phantomsection\label{def:mu}$\mu_k(\theta)=\frac1k\sum_{r<k}e^{ir\theta}$. So $c_1$ is given by \eqref{eq:c1} with this kernel on $\Z$ in place of $C_{kl}$.
+\end{remark}
+
+\begin{remark}\label{rem:num}
+We compared \eqref{eq:c1} with direct numerical integration of $Z_N(\beta)$ for $N=2$ and $N=3$. \phantomsection\label{def:kappa}Let $\kappa_N(\beta)$ be $\beta$ times the difference between $p_N(\beta)$ and the first two terms on the right of \eqref{eq:pN}. Table~\ref{tab} gives $2\kappa_N(160)-\kappa_N(80)$, which differs from $c_{1,N}$ by $O(\beta^{-2})$. It also gives $c_{1,N}$ for $N=160$ and the two bounds of \eqref{eq:sign} for $N=160$; Figure~\ref{fig:c1} shows $c_{1,160}$ and $c_{1,3}$ as functions of $s$. A second check is the limit $s\to0$. There $(y^{-s}-1)/s\to-\log y$, and the gas at inverse temperature $\beta$ approaches the circular ensemble with parameter $2\beta s$, whose partition function is explicit. This is Dyson's formula~\cite{Dys62}, which for a real parameter follows from Selberg's integral (see the survey~\cite{FW08}). If the limits $s\to0$ and $\beta s\to\infty$ are interchanged, a step that we do not justify, Stirling's formula gives the value $-\frac1{12}(1-N^{-2})$ for the limit of $s\,c_{1,N}$. For $s=0.0002$ and $N=2,3,5,12,30$ the numbers $s\,c_{1,N}$ computed from \eqref{eq:c1} differ from this value by at most $1.1\cdot10^{-5}$.
+\end{remark}
+
+\begin{table}[ht]
+\begin{tabular}{lcccccc}
+\toprule
+ & \multicolumn{2}{c}{$N=2$} & \multicolumn{2}{c}{$N=3$} & $N=160$ & bounds, $N=160$\\
+$s$ & \eqref{eq:c1} & integral & \eqref{eq:c1} & integral & \eqref{eq:c1} & \eqref{eq:sign}\\
+\midrule
+$0.3$ & $-0.235743$ & $-0.235744$ & $-0.283394$ & $-0.283395$ & $-0.32803$ & $[-0.4444,-0.2379]$\\
+$0.5$ & $-0.150682$ & $-0.150680$ & $-0.182572$ & $-0.182570$ & $-0.21545$ & $[-0.3062,-0.1604]$\\
+$0.8$ & $-0.101800$ & $-0.101799$ & $-0.124556$ & $-0.124554$ & $-0.15121$ & $[-0.2306,-0.1173]$\\
+\bottomrule
+\end{tabular}
+\medskip
+\caption{The first coefficient $c_{1,N}$ from formula \eqref{eq:c1} and from numerical integration of the partition function.}\label{tab}
+\end{table}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=12.5cm,height=7.2cm,xlabel={$s$},xmin=0.1,xmax=0.95,ymin=-1.2,ymax=0,every axis/.append style={font=\footnotesize,line width=0.4pt},tick label style={font=\scriptsize},legend style={draw=none,fill=none,font=\scriptsize,at={(0.98,0.03)},anchor=south east,cells={anchor=west}}]
+\addplot[draw=none,forget plot,name path=lo] coordinates {(0.1,-1.1433) (0.15,-0.79346) (0.2,-0.61872) (0.25,-0.51405) (0.3,-0.44442) (0.35,-0.39483) (0.4,-0.35778) (0.45,-0.32908) (0.5,-0.30623) (0.55,-0.28765) (0.6,-0.27225) (0.65,-0.25932) (0.7,-0.24831) (0.75,-0.23885) (0.8,-0.23063) (0.85,-0.22344) (0.9,-0.2171) (0.95,-0.21146)};
+\addplot[draw=none,forget plot,name path=hi] coordinates {(0.1,-0.62699) (0.15,-0.43242) (0.2,-0.33514) (0.25,-0.27679) (0.3,-0.23792) (0.35,-0.21018) (0.4,-0.18941) (0.45,-0.17328) (0.5,-0.16041) (0.55,-0.1499) (0.6,-0.14117) (0.65,-0.1338) (0.7,-0.12751) (0.75,-0.12208) (0.8,-0.11734) (0.85,-0.11317) (0.9,-0.10948) (0.95,-0.10618)};
+\addplot[gray!22,forget plot] fill between[of=lo and hi];
+\addplot[gray,line width=0.6pt] coordinates {(0.1,-1.1433) (0.15,-0.79346) (0.2,-0.61872) (0.25,-0.51405) (0.3,-0.44442) (0.35,-0.39483) (0.4,-0.35778) (0.45,-0.32908) (0.5,-0.30623) (0.55,-0.28765) (0.6,-0.27225) (0.65,-0.25932) (0.7,-0.24831) (0.75,-0.23885) (0.8,-0.23063) (0.85,-0.22344) (0.9,-0.2171) (0.95,-0.21146)};\addlegendentry{bounds \eqref{eq:sign}, $N=160$}
+\addplot[gray,line width=0.6pt,forget plot] coordinates {(0.1,-0.62699) (0.15,-0.43242) (0.2,-0.33514) (0.25,-0.27679) (0.3,-0.23792) (0.35,-0.21018) (0.4,-0.18941) (0.45,-0.17328) (0.5,-0.16041) (0.55,-0.1499) (0.6,-0.14117) (0.65,-0.1338) (0.7,-0.12751) (0.75,-0.12208) (0.8,-0.11734) (0.85,-0.11317) (0.9,-0.10948) (0.95,-0.10618)};
+\addplot[black,line width=1.1pt] coordinates {(0.1,-0.88544) (0.15,-0.60716) (0.2,-0.46779) (0.25,-0.38401) (0.3,-0.32803) (0.35,-0.28795) (0.4,-0.25781) (0.45,-0.2343) (0.5,-0.21545) (0.55,-0.19997) (0.6,-0.18704) (0.65,-0.17606) (0.7,-0.16662) (0.75,-0.15841) (0.8,-0.15121) (0.85,-0.14482) (0.9,-0.13913) (0.95,-0.13401)};\addlegendentry{$c_{1,160}$ from \eqref{eq:c1}}
+\addplot[black,dashed,line width=0.8pt] coordinates {(0.1,-0.77973) (0.15,-0.53214) (0.2,-0.40804) (0.25,-0.33336) (0.3,-0.28339) (0.35,-0.24757) (0.4,-0.22059) (0.45,-0.19951) (0.5,-0.18257) (0.55,-0.16865) (0.6,-0.15699) (0.65,-0.14707) (0.7,-0.13853) (0.75,-0.1311) (0.8,-0.12456) (0.85,-0.11876) (0.9,-0.11358) (0.95,-0.10892)};\addlegendentry{$c_{1,3}$ from \eqref{eq:c1}}
+\addplot[black,only marks,mark=o,mark size=2.2pt] coordinates {(0.3,-0.32803) (0.5,-0.21545) (0.8,-0.15121)};\addlegendentry{Table~\ref{tab}, $N=160$}
+\end{axis}
+\end{tikzpicture}
+\caption{The first coefficient $c_{1,N}$ as a function of $s$. The solid curve is formula \eqref{eq:c1} for $N=160$, and the shaded region is the interval \eqref{eq:sign} for the same $N$; the dashed curve is $c_{1,3}$. Every $c_{1,N}$ shown is negative. Near $s=0$ it grows like $1/s$ in absolute value, in line with Remark~\ref{rem:num}.}\label{fig:c1}
+\end{figure}
+
+\subsection*{An example: \texorpdfstring{$s=\frac12$}{s=1/2}}
+Take $s=\frac12$, so that $\alpha=\frac34$. The formula for $C_s$ gives $C_{1/2}=0.397741$, and by Theorem~\ref{thm:limit}
+\[
+ p(\beta)=-\tfrac12\log\beta+0.397741+\frac{c_1}\beta+O(\beta^{-2}),\qquad c_1<0 .
+\]
+For $N=2$ and $N=3$ the coefficient $c_{1,N}$ can be worked out by hand. \phantomsection\label{def:zeta}Let $\zeta$ be the Riemann zeta function and put
+\[
+ \lambda_N=\sum_{N\nmid k}k^{-5/2}=(1-N^{-5/2})\,\zeta(5/2)\qquad(N=2,3),
+\]
+so that $\lambda_2=1.104344$ and $\lambda_3=1.255431$.
+
+\emph{Two particles.} By \eqref{eq:wrap}, $W_k=W_1/k$ for odd $k$ and $W_k=0$ for even $k$, and $W_1$ is the identity on $\T$. Hence $A=2\alpha\lambda_2I$ on $\T$, $h_{1/2}(\pi)=8\alpha\lambda_2=6.626061$ and $D_2=h_{1/2}(\pi)/2=3.313031$. Moreover $C_{11}(0)=1/(4\alpha\lambda_2)=0.301838$, and $C_{kl}(h)=(-1)^hC_{11}(0)/(kl)$ if $k$ and $l$ are odd, while $C_{kl}=0$ otherwise. So $\sum_hC_{kl}(h)^3=0$, and only the last term of \eqref{eq:c1} remains:
+\[
+ Q_2=2C_{11}(0)^2\sum_{k\text{ odd}}k^{-9/2}=0.183688,\qquad c_{1,2}=-\frac{105}{128}\,Q_2=-0.150682 .
+\]
+Thus for $N=2$ the lower bound in \eqref{eq:sign} is attained.
+
+\emph{Three particles.} \phantomsection\label{def:chi}Let $\chi(k)$ be $1$, $-1$ or $0$ according as $k$ is congruent to $1$, $2$ or $0$ modulo $3$. On $\T$ we have $(W_2x)_i=-\frac12x_{i+2}$. So by \eqref{eq:wrap}, $(W_kx)_i$ equals $x_i/k$ if $\chi(k)=1$, equals $-x_{i+2}/k$ if $\chi(k)=-1$, and vanishes if $\chi(k)=0$. Hence $A=2\alpha\lambda_3I$ on $\T$, $h_{1/2}(2\pi/3)=6\alpha\lambda_3=5.649439$ and $D_3=h_{1/2}(2\pi/3)^2/3=10.638719$. \phantomsection\label{def:gamma}Put $\gamma=C_{11}(0)=1/(3\alpha\lambda_3)=0.354017$. Then $C_{11}(h)=-\gamma/2$ for $h\ne0$ in $\Z/3\Z$, and
+\[
+ \sum_hC_{kl}(h)^3=\frac34\,\gamma^3\,\frac{\chi(k)\chi(l)}{(kl)^3} .
+\]
+With
+\[
+ \Lambda=\sum_{k\ge1}\chi(k)k^{-7/2}=0.916401,\qquad Q_3=2\gamma^2\sum_{3\nmid k}k^{-9/2}=0.262485,
+\]
+formula \eqref{eq:c1} becomes
+\[
+ c_{1,3}=\frac{225}{256}\,\gamma^3\Lambda^2-\frac{105}{128}\,Q_3=0.032748-0.215320=-0.182572 .
+\]
+This lies in the interval $[-0.215320,-0.112787]$ given by \eqref{eq:sign}. By \eqref{eq:VN} the heat capacity of three particles is therefore
+\[
+ \frac{\beta^2\Var_\beta(E_3)}3=\frac13-\frac{0.365143}\beta+O(\beta^{-2}) .
+\]
+The values of $c_{1,2}$ and $c_{1,3}$ agree with those in Table~\ref{tab}. For larger $N$ the sums in \eqref{eq:c1} are computed numerically; for instance, Table~\ref{tab} gives $c_{1,160}=-0.21545$.
+
+\section{The heat capacity}\label{sec:var}
+
+This section proves \eqref{eq:VN} by expanding the covariances of sums of cyclic translates.
+
+\leavevmode\phantomsection\label{def:shift}For a function $F$ on $\T$ let $\mathsf SF=\sum_{i\in\Z/N\Z}\tau_iF$ be the sum of its cyclic translates. For functions of the $U_{i,k}$ we compute partial derivatives by the chain rule from
+\[
+ \partial_yU_{i,k}=(W_k)_{iy},\qquad \partial_yV_{i,l}=l^\delta(W_l)_{iy},\qquad \sum_y\abs{\partial_yV_{i,l}}=\sum_i\abs{\partial_yV_{i,l}}=l^\delta .
+\]
+On $\T$ the series that occur converge absolutely, and the vector of these partial derivatives projects to the gradient on $\T$, as required in \eqref{eq:BL}.
+
+\begin{lemma}\label{lem:grad}
+Let $F,G\in\mathcal P_n$. For every $q$ and $y$, $\norm{\partial_y\mathsf SF}_q\le C_{n,q}\norm F_{(1)}$, and
+\begin{equation}\label{eq:cov}
+ \frac1N\bigl|\Cov(\mathsf SF,\mathsf SG)\bigr|\le C_n\norm F_{(1)}\norm G_{(1)} .
+\end{equation}
+Moreover $\norm{T_rF}_{(1)}\le C_{n,r}\norm F_{(1)}$ for $r\ge1$, and if
+\[
+ \mathcal R_RF=\sum_{i,k}w_k\,\rho_R(U_{i,k})\,(W_k\Sigma\nabla J_F)_i ,
+\]
+then $\norm{\partial_y\mathsf S\mathcal R_RF}_q\le C_{n,R,q}\,t^{R+1}\norm F_{(1)}$ for all $R\ge0$.
+\end{lemma}
+
+\begin{proof}
+For a monomial $M=\prod_mV_{i_m,l_m}$,
+\[
+ \partial_y\mathsf SM=\sum_m\sum_i\bigl(\partial_yV_{i_m+i,l_m}\bigr)\prod_{m'\ne m}V_{i_{m'}+i,l_{m'}} .
+\]
+The first factor is a constant, and $\sum_i\abs{\partial_yV_{i_m+i,l_m}}=l_m^\delta$. With \eqref{eq:delta} and H\"older's inequality this proves the first bound. Then \eqref{eq:BL} gives $\Var(\mathsf SF)\le CN\norm F_{(1)}^2$, and \eqref{eq:cov} follows by the Cauchy--Schwarz inequality.
+
+For $T_r$, by \eqref{eq:J} it is enough to estimate \eqref{eq:TM}. The weight of the monomial in \eqref{eq:TM} is $1+\sum_{m'\ne m}l_{m'}^\delta+(r+1)k^\delta$. For the first two parts we use the bound $Cl_m^{s-1}$ of \eqref{eq:cancel} as before. For the third part we use the bound $Ck^{s-1}$. The weighted sum of the absolute coefficients is then at most
+\[
+ Cl_m^\delta\sum_kk^{-s}\,k^{-(r+1)\delta}\,k^\delta\,k^{s-1}=Cl_m^\delta\sum_kk^{-1-r\delta}\le Cl_m^\delta ,
+\]
+which is part of the weight of the original monomial.
+
+The function $\mathcal R_RF$ is a sum of terms as in \eqref{eq:TM} with $\frac{\phi^{(r+2)}(1)}{(r+1)!}k^{-(r+1)\delta}V_{i',k}^{r+1}$ replaced by $\rho_R(U_{i',k})$. If $\partial_y$ falls on a factor $V_{i_{m'},l_{m'}}$, then \eqref{eq:rhoLq} and the bound $Cl_m^{s-1}$ give at most $Cl_{m'}^\delta t^{R+1}\sum_kk^{-s-(R+2)\delta}$. If it falls on $\rho_R(U_{i',k})$, the derivatives of $U_{i',k}$ sum to one over the translates, and \eqref{eq:rhoLq} with the bound $Ck^{s-1}$ gives at most $Cl_m^\delta t^{R+1}\sum_kk^{-s-(R+1)\delta+s-1}$. Both sums are finite for $R\ge0$.
+\end{proof}
+
+\begin{proposition}\label{prop:cov}
+\leavevmode\phantomsection\label{def:FG}Let $F,G\in\mathcal P_n$. There are numbers $b_j(F,G)$, not depending on $\beta$ and bounded by $C_{n,j}\norm F_{(1)}\norm G_{(1)}$, such that for every $R\ge0$
+\[
+ \frac1N\Cov(\mathsf SF,\mathsf SG)=\sum_{j=0}^Rt^jb_j(F,G)+O_{n,R}\bigl(t^{R+1}\norm F_{(1)}\norm G_{(1)}\bigr).
+\]
+\phantomsection\label{def:parity}If $F$ and $G$ have parities $\varepsilon_F$ and $\varepsilon_G$, then $b_j(F,G)=0$ unless $\varepsilon_F\varepsilon_G=(-1)^j$.
+\end{proposition}
+
+\begin{proof}
+\leavevmode\phantomsection\label{def:cov}Write $\mathcal B(F,G)$ for the left side and $\Psi=\mathsf SG-\E\mathsf SG$. The operators $F\mapsto J_F$ and $T_r$ commute with cyclic shifts. Multiply \eqref{eq:OU} for $\mathsf SF$ by $\Psi$ and integrate by parts as in the proof of Proposition~\ref{prop:rec}; now the derivative also falls on $\Psi$. With \eqref{eq:force} this gives
+\begin{equation}\label{eq:covrec}
+ \mathcal B(F,G)=\frac1N\E\bigl[\nabla\mathsf SG\cdot\Sigma\nabla\mathsf SJ_F\bigr]-\sum_{r=1}^Rt^r\,\mathcal B(T_rF,G)-\frac1N\Cov(\mathsf S\mathcal R_RF,\mathsf SG).
+\end{equation}
+By Lemma~\ref{lem:grad} and \eqref{eq:BL} the last term is $O(t^{R+1}\norm F_{(1)}\norm G_{(1)})$. \phantomsection\label{def:Pi}By cyclic invariance the first term is $\E[\Pi]$ with $\Pi=\partial_0\mathsf SG\cdot\sum_y\Sigma_{0y}\,\partial_y\mathsf SJ_F$. The proof of the first bound of Lemma~\ref{lem:grad} shows that $\partial_y\mathsf SF$ is a polynomial with $\norm{\partial_y\mathsf SF}_{(0)}\le C\norm F_{(1)}$. The rows of $\Sigma$ have bounded $\ell^1$ norm by \eqref{eq:cancel} with $l=1$. Hence $\norm\Pi_{(0)}\le C\norm F_{(1)}\norm G_{(1)}$, and Proposition~\ref{prop:rec} expands $\E[\Pi]$. Apply \eqref{eq:covrec} to $\mathcal B(T_rF,G)$ to order $R-r$ and continue. After finitely many steps only terms with a factor $t^{R+1}$ remain, and they are bounded by \eqref{eq:cov} and the bound on $\norm{T_rF}_{(1)}$. The parity of $\Pi$ is $\varepsilon_F\varepsilon_G$ and $T_r$ changes the parity by $(-1)^r$, which gives the last claim.
+\end{proof}
+
+\begin{proof}[Proof of \eqref{eq:VN}]
+\phantomsection\label{def:D}Let $D=x\cdot\nabla$ on $\T$ and $\mathcal J=U_t-\frac12DU_t$. Integrating the divergence of $xFe^{-U_t}$ gives
+\[
+ \E[DU_t]=d,\qquad\Cov(DU_t,F)=\E[DF].
+\]
+Since $D^2U_t=2DU_t-2D\mathcal J$, we get $\Var(DU_t)=\E[D^2U_t]=2d-2\E[D\mathcal J]$ and
+\begin{equation}\label{eq:varid}
+ \Var(U_t)=\frac14\Var(DU_t)+\Cov(DU_t,\mathcal J)+\Var(\mathcal J)=\frac d2+\frac12\E[D\mathcal J]+\Var(\mathcal J).
+\end{equation}
+Here $\Var(U_t)=\beta^2\Var_\beta(E_N)$. \phantomsection\label{def:psi}Let $\psi(z)=\phi_0(z)-\frac12z\phi_0'(z)$ with $\phi_0(z)=\phi(1+z)-\phi(1)-\phi'(1)z$. By \eqref{eq:breg},
+\[
+ \mathcal J=\mathsf S\Bigl[t^{-2}\sum_kw_k\psi(tU_{0,k})\Bigr],\qquad D\mathcal J=\mathsf S\Bigl[t^{-2}\sum_kw_k(z\psi'(z))|_{z=tU_{0,k}}\Bigr].
+\]
+The Taylor series of $\psi$ at $0$ is $\sum_{q\ge3}(1-\frac q2)\frac{\phi^{(q)}(1)}{q!}z^q$; the quadratic term drops out. With $F_q$ as in \eqref{eq:Fq},
+\[
+ \mathcal J=\sum_{q=3}^{R+2}t^{q-2}\bigl(1-\tfrac q2\bigr)\mathsf SF_q+\mathsf S\mathcal E_R,\qquad
+ \norm{F_q}_{(1)}\le C_q\sum_kk^{-s-(q-1)\delta}<\infty\quad(q\ge3).
+\]
+\phantomsection\label{def:ER}The derivative of the summand of $\mathcal E_R$ with respect to $U_{0,k}$ is $w_kt^{-1}$ times the Taylor remainder of $\psi'$ of order $R+2$ at $tU_{0,k}$. Its $L^q$ norm is at most $C\,w_kt^{R+1}k^{-(R+2)\delta}$, as in \eqref{eq:rhoLq}, because $\psi'$ is a combination of $\phi'$, $z\phi''$ and affine functions. Summing over $k$ gives $\norm{\partial_y\mathsf S\mathcal E_R}_q\le Ct^{R+1}$, so $\Var(\mathsf S\mathcal E_R)\le CNt^{2R+2}$ by \eqref{eq:BL}. Together with \eqref{eq:cov},
+\[
+ \frac1N\Var(\mathcal J)=\sum_{q,q'=3}^{R+2}t^{q+q'-4}\bigl(1-\tfrac q2\bigr)\bigl(1-\tfrac{q'}2\bigr)\mathcal B(F_q,F_{q'})+O_R(t^{R+2}),
+\]
+and Proposition~\ref{prop:cov} expands the right side. In the same way
+\[
+ \frac1N\E[D\mathcal J]=\sum_{q=3}^{R+2}t^{q-2}\,q\bigl(1-\tfrac q2\bigr)\E F_q+O_R(t^{R+1}),
+\]
+and Proposition~\ref{prop:rec} expands it. By the parity statements only even powers of $t$ occur, and the constant term is zero because $q\ge3$. So \eqref{eq:varid} gives, with $R=2m+1$,
+\[
+ \frac{\beta^2\Var_\beta(E_N)}N=\frac d{2N}+\sum_{j=1}^m\frac{h_{j,N}}{\beta^j}+O_m(\beta^{-m-1}),\qquad\sup_N\abs{h_{j,N}}<\infty .
+\]
+\phantomsection\label{def:hjn}Since $p_N''=\Var_\beta(E_N)/N$ and $p_N'(\beta)\to0$ as $\beta\to\infty$, integration from $\beta$ to $\infty$ gives $-\beta p_N'(\beta)=\frac d{2N}+\sum_j\frac{h_{j,N}}{j+1}\beta^{-j}+O(\beta^{-m-1})$. Comparison with \eqref{eq:EN} at fixed $N$ shows $h_{j,N}=j(j+1)c_{j,N}$.
+\end{proof}
+
+\section*{Open problems}
+\begin{enumerate}
+\item How fast do the constants in Theorem~\ref{thm:main} grow with $m$? A bound $C^mm!$ for the coefficients and the errors, uniform in $N$, is what one expects from integrals in a fixed dimension. In our proof the constants of \eqref{eq:J} and \eqref{eq:T0} multiply along the recursion, and the remainders use the moments $\E g_i^{-q}$, for which the bound in Lemma~\ref{lem:moments} grows like $\Gamma(q/s)$. Such a bound would not by itself give the analyticity of $p$ in $\beta$ expected in~\cite{Bou22}, which stays open, also for large $\beta$ only.
+\item Do the second derivatives $p_N''(\beta)$ converge as $N\to\infty$ at fixed $\beta$? Version~1 of~\cite{Bou22} states, without proof, that the convergence of the rescaled variance of the energy, locally uniformly in $\beta$, ``should be an easy consequence'' of the theorems on the decay of correlations and on the uniqueness of the limiting measure. By \eqref{eq:VN} all their limit points agree to every order in $1/\beta$. A uniform bound on the third cumulant of $E_N$ divided by $N$ would suffice, but Section~\ref{sec:var} treats covariances only.
+\item What is the rate of convergence of $c_{j,N}$ to $c_j$, and is there an expansion of $p_N(\beta)$ in $N$ and $\beta$ jointly? The proof of Theorem~\ref{thm:limit} compares subsequences and gives no rate.
+\item For $s>1$ the interaction is summable and the symbol $b$ tends to a positive constant at $\theta=0$, so Lemma~\ref{lem:cancel} fails and long averages are no longer damped by $\Sigma$. Does Theorem~\ref{thm:main} hold for $s\ge1$? For $s=1$ the question is about a logarithmic correction to the symbol.
+\end{enumerate}
+
+\section*{Data and software availability}
+The two programs behind Remark~\ref{rem:num}, and the program that computes the data of Figures~\ref{fig:symbol} and~\ref{fig:c1}, are in the repository of this paper, \url{https://github.com/yspennstate/circular-riesz-gas-low-temperature-expansion}. A description of the method of Math Brain, with worked examples, is at \url{https://github.com/yspennstate/math-brain-public}~\cite{MathBrainRepo}. The Math Brain research atlas is at \url{https://yspennstate.github.io/math-brain/}.
+
+\section*{Acknowledgements and funding}
+This work was done by AI agents, Claude (Anthropic) and Codex (OpenAI), connected to Math Brain~\cite{MathBrainRepo} and working inside the Brain framework~\cite{BrainFramework}, a shared, persistent memory in which agents record claims, proofs, failed attempts and methods, and audit each other's work; see~\cite{MathBrainPaper}.
+
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation programme (grant agreement No.~101041711). It was also supported by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Convex Nexus Capital, by the Israel Science Foundation (grants 2258/19 and 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Convex Nexus Capital and has a management role there.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+The results were developed with the Brain~\cite{BrainFramework} and Math Brain~\cite{MathBrainRepo}. An OpenAI Codex agent proposed the expansion, the recursion behind it and the sign of the first coefficient, with a first proof. A Claude agent (Anthropic) rewrote the proofs, added the proof that the thermodynamic limit exists, wrote and ran the numerical checks of Remark~\ref{rem:num}, and wrote the manuscript; it ran on Opus 5.6. Fable 5.2 and Sonnet 5.6 revised the text of the manuscript; Sonnet 5.6 also drew the figures and wrote the program that computes their data. Another Claude agent checked the first proof, read the whole manuscript, and recomputed the numerical table with its own programs. No proof assistant was used. The question of regularity is due to Boursier~\cite{Bou22}, and the result follows the pattern set by Bricmont, Fontaine, Lebowitz and Spencer~\cite{BFLS80} for nearest-neighbor crystals. The author directed the work. The author takes full responsibility for the content of the paper and for decisions concerning its dissemination.
+
+\begin{thebibliography}{99}
+
+\bibitem{Bar90}
+A.~D.~Barbour,
+\emph{Stein's method for diffusion approximations},
+Probab.\ Theory Related Fields \textbf{84} (1990), 297--322. \url{https://doi.org/10.1007/BF01197887}
+
+\bibitem{Bor74}
+C.~Borell,
+\emph{Convex measures on locally convex spaces},
+Ark.\ Mat.\ \textbf{12} (1974), 239--252. \url{https://doi.org/10.1007/BF02384761}
+
+\bibitem{Bou21}
+J.~Boursier,
+\emph{Optimal local laws and CLT for the circular Riesz gas},
+preprint, 2021, arXiv:2112.05881v6.
+
+\bibitem{Bou22}
+J.~Boursier,
+\emph{Decay of correlations and thermodynamic limit for the circular Riesz gas},
+preprint, arXiv:2209.00396 (version~1, September 2022; version~5, October 2026).
+
+\bibitem{BL76}
+H.~J.~Brascamp and E.~H.~Lieb,
+\emph{On extensions of the Brunn--Minkowski and Pr\'ekopa--Leindler theorems, including inequalities for log concave functions, and with an application to the diffusion equation},
+J.\ Funct.\ Anal.\ \textbf{22} (1976), 366--389. \url{https://doi.org/10.1016/0022-1236(76)90004-5}
+
+\bibitem{BFLS80}
+J.~Bricmont, J.-R.~Fontaine, J.~L.~Lebowitz and T.~Spencer,
+\emph{Lattice systems with a continuous symmetry. I. Perturbation theory for unbounded spins},
+Comm.\ Math.\ Phys.\ \textbf{78} (1980), 281--302. \url{https://doi.org/10.1007/BF01942373}
+
+\bibitem{BFLLS81}
+J.~Bricmont, J.-R.~Fontaine, J.~L.~Lebowitz, E.~H.~Lieb and T.~Spencer,
+\emph{Lattice systems with a continuous symmetry. III. Low temperature asymptotic expansion for the plane rotator model},
+Comm.\ Math.\ Phys.\ \textbf{78} (1981), 545--566. \url{https://doi.org/10.1007/BF02046764}
+
+\bibitem{DV23}
+D.~Dereudre and T.~Vasseur,
+\emph{Number-rigidity and $\beta$-circular Riesz gas},
+Ann.\ Probab.\ \textbf{51} (2023), no.~3, 1025--1065. \url{https://doi.org/10.1214/22-AOP1606}, arXiv:2104.09408.
+
+\bibitem{Dys62}
+F.~J.~Dyson,
+\emph{Statistical theory of the energy levels of complex systems. I},
+J.\ Math.\ Phys.\ \textbf{3} (1962), 140--156. \url{https://doi.org/10.1063/1.1703773}
+
+\bibitem{FW08}
+P.~J.~Forrester and S.~O.~Warnaar,
+\emph{The importance of the Selberg integral},
+Bull.\ Amer.\ Math.\ Soc.\ \textbf{45} (2008), 489--534. \url{https://doi.org/10.1090/S0273-0979-08-01221-4}
+
+\bibitem{JKST21}
+S.~Jansen, W.~K\"onig, B.~Schmidt and F.~Theil,
+\emph{Surface energy and boundary layers for a chain of atoms at low temperature},
+Arch.\ Ration.\ Mech.\ Anal.\ \textbf{239} (2021), 915--980. \url{https://doi.org/10.1007/s00205-020-01587-3}
+
+\bibitem{LS17}
+T.~Lebl\'e and S.~Serfaty,
+\emph{Large deviation principle for empirical fields of Log and Riesz gases},
+Invent.\ Math.\ \textbf{210} (2017), no.~3, 645--757. \url{https://doi.org/10.1007/s00222-017-0738-0}, arXiv:1502.02970.
+
+\bibitem{Lew22}
+M.~Lewin,
+\emph{Coulomb and Riesz gases: the known and the unknown},
+J.\ Math.\ Phys.\ \textbf{63} (2022), no.~6, 061101. \url{https://doi.org/10.1063/5.0086835}
+
+\bibitem{Pei26} Y.~R. Pei, \emph{Uniform displacement bounds and Gibbs limits for periodic one-dimensional Riesz gases}, preprint, 2026, arXiv:2609.28503.
+
+\bibitem{Pre73}
+A.~Pr\'ekopa,
+\emph{On logarithmic concave measures and functions},
+Acta Sci.\ Math.\ (Szeged) \textbf{34} (1973), 335--343.
+
+\bibitem{Shm26}
+Y.~Shmalo,
+\emph{The low-temperature pressure of the one-dimensional circular Riesz gas},
+preprint, 2026, \url{https://github.com/yspennstate/circular-riesz-gas-low-temperature-pressure}, commit \texttt{0e843f251c2a}.
+
+\bibitem{TLDS25}
+L.~Touzo, P.~Le Doussal and G.~Schehr,
+\emph{Spatio-temporal fluctuations in the passive and active Riesz gas on the circle},
+J.\ Stat.\ Phys.\ \textbf{192} (2025), no.~6, Paper No.~79. \url{https://doi.org/10.1007/s10955-025-03452-7}, arXiv:2411.01355.
+
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026,
+\url{https://github.com/yspennstate/brain-framework-public}, commit \texttt{f9dc6dbf2fc5}.
+
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math research brain}, description of the method with examples, 2026,
+\url{https://github.com/yspennstate/math-brain-public}, commit \texttt{1c676c4d0701}.
+
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical
+research}, preprint, 2026, \url{https://doi.org/10.5281/zenodo.24150837}.
+
+\end{thebibliography}
+
+
+\renewcommand{\appendixname}{}
+\appendix
+\section{Notation}\label{app:notation}
+
+The table lists the symbols and notation, the section in which each is introduced and the page of its definition; it is ordered by section. A letter used in two senses has two rows.
+
+{\small\renewcommand{\arraystretch}{1.35}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.25\textwidth}>{\raggedright\arraybackslash}p{0.43\textwidth}ll}
+\toprule
+Symbol & Meaning & Section & Defined\\
+\midrule
+\endhead
+$N$, $s$ & number of particles and exponent of the interaction & \mbox{Section~\ref{sec:intro}} & \mbox{\hyperref[def:gas]{p.~\pageref*{def:gas}}}\\
+$y_i$, $g_i$, $S_{i,k}$ & positions, gaps and sums of consecutive gaps & \mbox{Section~\ref{sec:intro}} & \mbox{\hyperref[def:gaps]{p.~\pageref*{def:gaps}}}\\
+$E_N$ & energy in excess of the equally spaced configuration & \mbox{Section~\ref{sec:intro}} & \mbox{\hyperref[eq:energy]{p.~\pageref*{eq:energy}}}\\
+$\beta$, $Z_N$, $p_N$, $\E_\beta$, $\Var_\beta$ & inverse temperature, partition function, pressure per particle, Gibbs expectation and variance & \mbox{Section~\ref{sec:intro}} & \mbox{\hyperref[def:gibbs]{p.~\pageref*{def:gibbs}}}\\
+$h_s$, $C_s$ & symbol of the Hessian and limiting constant & \mbox{Section~\ref{sec:intro}} & \mbox{\hyperref[def:hs]{p.~\pageref*{def:hs}}}\\
+$D_N$ & determinant of the Hessian & \mbox{Section~\ref{sec:intro}} & \mbox{\hyperref[eq:det]{p.~\pageref*{eq:det}}}\\
+$c_{j,N}$, $\beta_0$ & coefficients of the expansion and lower bound on the inverse temperature & \mbox{Section~\ref{sec:intro}} & \mbox{\hyperref[thm:main]{p.~\pageref*{thm:main}}}\\
+$p$, $c_j$ & limits of the pressure and of the coefficients & \mbox{Section~\ref{sec:intro}} & \mbox{\hyperref[thm:limit]{p.~\pageref*{thm:limit}}}\\
+$\alpha$ & the constant $s(s+1)$ & \mbox{Section~\ref{sec:intro}} & \mbox{\hyperref[def:alpha]{p.~\pageref*{def:alpha}}}\\
+$Q_N$ & weighted sum of squared variances & \mbox{Section~\ref{sec:intro}} & \mbox{\hyperref[eq:Q]{p.~\pageref*{eq:Q}}}\\
+$\R$, $\Z$, $\pi$, $I$, $\abs{\cdot}$, $\nabla$, $D^2$, $\tr$, $\Var$, $\Cov$, $\Pb$, $\Gamma$, $L^q$, $\ell^1$ & standard notation: reals, integers, identity, absolute value, gradient and Hessian, trace, variance, covariance, probability, Gamma function and Lebesgue spaces & \mbox{Section~\ref{sec:intro}} & \mbox{\hyperref[def:gas]{p.~\pageref*{def:gas}}}\\
+$i$, $j$, $k$, $l$, $m$, $h$, $q$, $\ell$ & indices of particles, expansion orders, ranges of intervals, shifts and moment orders; $\ell$ is the range in the abstract & \mbox{Section~\ref{sec:intro}} & \mbox{\hyperref[def:gaps]{p.~\pageref*{def:gaps}}}\\
+$\lambda$, $\phi_x$, $a$, $d$ & anharmonic coupling and displacement field of the crystal of Bricmont et al., exponent of the potential in Pei's work, lattice dimension; used only in this paragraph & \mbox{Section~\ref{sec:intro}} & \mbox{\hyperref[def:prior]{p.~\pageref*{def:prior}}}\\
+$\phi$, $w_k$ & pair potential and weight of range $k$ & \mbox{Section~\ref{sec:moments}} & \mbox{\hyperref[def:phi]{p.~\pageref*{def:phi}}}\\
+$d$, $t$ & number of free particles and square root of the temperature & \mbox{Section~\ref{sec:moments}} & \mbox{\hyperref[def:dt]{p.~\pageref*{def:dt}}}\\
+$\T$, $P$ & vectors with sum zero and the projection onto them & \mbox{Section~\ref{sec:moments}} & \mbox{\hyperref[def:T]{p.~\pageref*{def:T}}}\\
+$W_k$ & average over $k$ consecutive sites, with transpose $W_k^*$ & \mbox{Section~\ref{sec:moments}} & \mbox{\hyperref[def:W]{p.~\pageref*{def:W}}}\\
+$Y_{i,k}$ & average of $k$ consecutive gaps & \mbox{Section~\ref{sec:moments}} & \mbox{\hyperref[def:Y]{p.~\pageref*{def:Y}}}\\
+$X$, $U_{i,k}$, $U_t$ & rescaled gaps, their averages and the potential of their law & \mbox{Section~\ref{sec:moments}} & \mbox{\hyperref[def:X]{p.~\pageref*{def:X}}}\\
+$A$, $\Sigma$ & harmonic interaction and its inverse & \mbox{Section~\ref{sec:moments}} & \mbox{\hyperref[def:A]{p.~\pageref*{def:A}}}\\
+$\G$, $Z$ & Gaussian expectation and Gaussian vector & \mbox{Section~\ref{sec:moments}} & \mbox{\hyperref[def:G]{p.~\pageref*{def:G}}}\\
+$\E$, $\norm\cdot_q$ & expectation and norm for the law of the rescaled gaps & \mbox{Section~\ref{sec:moments}} & \mbox{\hyperref[def:E]{p.~\pageref*{def:E}}}\\
+$\Psi$, $v$ & test function on the simplex and its vector field & \mbox{Section~\ref{sec:moments}} & \mbox{\hyperref[def:Psi]{p.~\pageref*{def:Psi}}}\\
+$r$ & mode of the density of one gap & \mbox{Section~\ref{sec:moments}} & \mbox{\hyperref[def:mode]{p.~\pageref*{def:mode}}}\\
+$\mathcal H$ & Hessian of the potential & \mbox{Section~\ref{sec:moments}} & \mbox{\hyperref[def:hess]{p.~\pageref*{def:hess}}}\\
+$C$, $c$, $O$, $C_q$, $C_n$, $C_{n,j}$, $O_R$ & constants and order symbols whose dependence is on $s$ and the displayed subscripts & \mbox{Section~\ref{sec:moments}} & \mbox{\hyperref[def:C]{p.~\pageref*{def:C}}}\\
+$x$, $\R^N$ & points of the space of gaps and the ambient space & \mbox{Section~\ref{sec:moments}} & \mbox{\hyperref[def:T]{p.~\pageref*{def:T}}}\\
+$u$ & a vector of the space of gaps; elsewhere also a dummy real variable & \mbox{Section~\ref{sec:moments}} & \mbox{\hyperref[def:hess]{p.~\pageref*{def:hess}}}\\
+$\mathbf 1$ & the vector of ones & \mbox{Section~\ref{sec:moments}} & \mbox{\hyperref[def:one]{p.~\pageref*{def:one}}}\\
+$\xi$ & a log-concave random variable & \mbox{Section~\ref{sec:moments}} & \mbox{\hyperref[def:logc]{p.~\pageref*{def:logc}}}\\
+$\eta$, $f$ & a log-concave factor and the density of one gap & \mbox{Section~\ref{sec:moments}} & \mbox{\hyperref[def:eta]{p.~\pageref*{def:eta}}}\\
+$L$ & cosine series in the symbol & \mbox{Section~\ref{sec:symbol}} & \mbox{\hyperref[def:L]{p.~\pageref*{def:L}}}\\
+$b$, $\hat b_j$ & symbol of the inverse interaction and its Fourier coefficients & \mbox{Section~\ref{sec:symbol}} & \mbox{\hyperref[def:b]{p.~\pageref*{def:b}}}\\
+$u_l$, $\tau_j$ & uniform law on consecutive sites and its translate & \mbox{Section~\ref{sec:symbol}} & \mbox{\hyperref[def:ul]{p.~\pageref*{def:ul}}}\\
+$a(\theta)$ & symbol of the harmonic interaction & \mbox{Section~\ref{sec:symbol}} & \mbox{\hyperref[def:atheta]{p.~\pageref*{def:atheta}}}\\
+$\theta$ & frequency variable of the symbols & \mbox{Section~\ref{sec:symbol}} & \mbox{\hyperref[def:atheta]{p.~\pageref*{def:atheta}}}\\
+$\hat b*u_l$ & convolution of the kernel with a uniform average & \mbox{Section~\ref{sec:symbol}} & \mbox{\hyperref[def:ul]{p.~\pageref*{def:ul}}}\\
+$\delta$, $V_{i,k}$ & gain exponent and weighted averages & \mbox{Section~\ref{sec:rec}} & \mbox{\hyperref[def:delta]{p.~\pageref*{def:delta}}}\\
+$\mathcal P_n$ & polynomials of bounded degree on the sum zero vectors & \mbox{Section~\ref{sec:rec}} & \mbox{\hyperref[def:Pn]{p.~\pageref*{def:Pn}}}\\
+$\norm\cdot_{(0)}$, $\norm\cdot_{(1)}$ & norms of polynomials in the weighted averages & \mbox{Section~\ref{sec:rec}} & \mbox{\hyperref[def:norms]{p.~\pageref*{def:norms}}}\\
+$J_F$ & solution of the Ornstein--Uhlenbeck equation & \mbox{Section~\ref{sec:rec}} & \mbox{\hyperref[def:J]{p.~\pageref*{def:J}}}\\
+$B_r$, $\rho_R$ & terms and remainder of the expanded force & \mbox{Section~\ref{sec:rec}} & \mbox{\hyperref[def:rho]{p.~\pageref*{def:rho}}}\\
+$T_r$, $T_rF$ & operator of the recursion and its value on a polynomial & \mbox{Section~\ref{sec:rec}} & \mbox{\hyperref[def:Tr]{p.~\pageref*{def:Tr}}}\\
+$a_j(F)$ & coefficients of the expansion of an expectation & \mbox{Section~\ref{sec:rec}} & \mbox{\hyperref[prop:rec]{p.~\pageref*{prop:rec}}}\\
+$\gamma_a$ & coefficients in a representation of a polynomial & \mbox{Section~\ref{sec:rec}} & \mbox{\hyperref[def:norms]{p.~\pageref*{def:norms}}}\\
+$M$ & monomial in the weighted averages & \mbox{Section~\ref{sec:rec}} & \mbox{\hyperref[def:mono]{p.~\pageref*{def:mono}}}\\
+$n$, $n_a$, $i_{a,r}$, $l_{a,r}$ & degree of a polynomial and the number of factors and indices in a representation & \mbox{Section~\ref{sec:rec}} & \mbox{\hyperref[def:norms]{p.~\pageref*{def:norms}}}\\
+$R$ & order of the expansion of the force & \mbox{Section~\ref{sec:rec}} & \mbox{\hyperref[def:rho]{p.~\pageref*{def:rho}}}\\
+$y$ & the point $1+tu$ & \mbox{Section~\ref{sec:rec}} & \mbox{\hyperref[def:y]{p.~\pageref*{def:y}}}\\
+$\varepsilon$ & parity of a polynomial & \mbox{Section~\ref{sec:rec}} & \mbox{\hyperref[def:eps]{p.~\pageref*{def:eps}}}\\
+$e_i$ & unit vector & \mbox{Section~\ref{sec:rec}} & \mbox{\hyperref[def:ei]{p.~\pageref*{def:ei}}}\\
+$F_q$ & Taylor terms of the energy & \mbox{Section~\ref{sec:pressure}} & \mbox{\hyperref[eq:Fq]{p.~\pageref*{eq:Fq}}}\\
+$e_{j,N}$ & coefficients of the expansion of the energy & \mbox{Section~\ref{sec:pressure}} & \mbox{\hyperref[def:ejn]{p.~\pageref*{def:ejn}}}\\
+$\nu$ & law of the glued configuration & \mbox{Section~\ref{sec:limit}} & \mbox{\hyperref[def:nu]{p.~\pageref*{def:nu}}}\\
+$S$, $S^\circ$ & length of an interval after and before the seam particles move & \mbox{Section~\ref{sec:limit}} & \mbox{\hyperref[def:len]{p.~\pageref*{def:len}}}\\
+$\gamma$ & distance between the two neighbors of a seam particle & \mbox{Section~\ref{sec:limit}} & \mbox{\hyperref[def:nu]{p.~\pageref*{def:nu}}}\\
+$a$, $M$ & number of blocks and block length & \mbox{Section~\ref{sec:limit}} & \mbox{\hyperref[def:blocks]{p.~\pageref*{def:blocks}}}\\
+$r$ & number of gaps between an end of an interval and a seam & \mbox{Section~\ref{sec:limit}} & \mbox{\hyperref[def:rgaps]{p.~\pageref*{def:rgaps}}}\\
+$c'_j$ & limits of the coefficients along a second subsequence & \mbox{Section~\ref{sec:limit}} & \mbox{\hyperref[def:cprime]{p.~\pageref*{def:cprime}}}\\
+$\E_\nu$ & expectation under the glued law & \mbox{Section~\ref{sec:limit}} & \mbox{\hyperref[def:nu]{p.~\pageref*{def:nu}}}\\
+$n_j$ & particle number of the block $j$ & \mbox{Section~\ref{sec:limit}} & \mbox{\hyperref[def:blocks]{p.~\pageref*{def:blocks}}}\\
+$C_{kl}$ & Gaussian covariances of averages of gaps & \mbox{Section~\ref{sec:first}} & \mbox{\hyperref[eq:Ckl]{p.~\pageref*{eq:Ckl}}}\\
+$H_3$, $H_4$ & third and fourth derivatives of the energy & \mbox{Section~\ref{sec:first}} & \mbox{\hyperref[def:H34]{p.~\pageref*{def:H34}}}\\
+$v_a$, $w_a$ & vector and weight attached to an interval & \mbox{Section~\ref{sec:first}} & \mbox{\hyperref[def:va]{p.~\pageref*{def:va}}}\\
+$K$ & weighted sum of cubed scalar products & \mbox{Section~\ref{sec:first}} & \mbox{\hyperref[def:K]{p.~\pageref*{def:K}}}\\
+$\kappa_N$ & rescaled remainder used in the numerical check & \mbox{Section~\ref{sec:first}} & \mbox{\hyperref[def:kappa]{p.~\pageref*{def:kappa}}}\\
+$\zeta$, $\lambda_N$ & Riemann zeta function and a restricted sum & \mbox{Section~\ref{sec:first}} & \mbox{\hyperref[def:zeta]{p.~\pageref*{def:zeta}}}\\
+$\chi$, $\Lambda$ & character modulo three and its series & \mbox{Section~\ref{sec:first}} & \mbox{\hyperref[def:chi]{p.~\pageref*{def:chi}}}\\
+$\gamma$ & variance of one gap for three particles & \mbox{Section~\ref{sec:first}} & \mbox{\hyperref[def:gamma]{p.~\pageref*{def:gamma}}}\\
+$\xi$, $\eta$ & jointly Gaussian centered variables in Wick's formula & \mbox{Section~\ref{sec:first}} & \mbox{\hyperref[def:H34]{p.~\pageref*{def:H34}}}\\
+$f$, $f_a$, $\ell^2(w)$ & sequences indexed by intervals and their weighted space & \mbox{Section~\ref{sec:first}} & \mbox{\hyperref[def:l2w]{p.~\pageref*{def:l2w}}}\\
+$\mu_k$ & Fourier multiplier of the average over $k$ sites & \mbox{Section~\ref{sec:first}} & \mbox{\hyperref[def:mu]{p.~\pageref*{def:mu}}}\\
+$\mathsf S$, $\mathsf SF$ & sum of all cyclic translates of a function & \mbox{Section~\ref{sec:var}} & \mbox{\hyperref[def:shift]{p.~\pageref*{def:shift}}}\\
+$D$, $\mathcal J$ & radial derivative and the associated function & \mbox{Section~\ref{sec:var}} & \mbox{\hyperref[def:D]{p.~\pageref*{def:D}}}\\
+$\psi$, $\phi_0$ & functions of one variable in the variance identity & \mbox{Section~\ref{sec:var}} & \mbox{\hyperref[def:psi]{p.~\pageref*{def:psi}}}\\
+$\mathcal B$ & covariance per particle & \mbox{Section~\ref{sec:var}} & \mbox{\hyperref[def:cov]{p.~\pageref*{def:cov}}}\\
+$F$, $G$ & two polynomials whose covariance is expanded & \mbox{Section~\ref{sec:var}} & \mbox{\hyperref[def:FG]{p.~\pageref*{def:FG}}}\\
+$\mathcal R_R$ & remainder in the recursion for covariances & \mbox{Section~\ref{sec:var}} & \mbox{\hyperref[lem:grad]{p.~\pageref*{lem:grad}}}\\
+$b_j(F,G)$ & coefficients of the expansion of the covariance & \mbox{Section~\ref{sec:var}} & \mbox{\hyperref[prop:cov]{p.~\pageref*{prop:cov}}}\\
+$\varepsilon_F$, $\varepsilon_G$ & parities of two polynomials & \mbox{Section~\ref{sec:var}} & \mbox{\hyperref[def:parity]{p.~\pageref*{def:parity}}}\\
+$\Pi$ & polynomial whose expectation is the first term of the covariance recursion & \mbox{Section~\ref{sec:var}} & \mbox{\hyperref[def:Pi]{p.~\pageref*{def:Pi}}}\\
+$\mathcal E_R$ & Taylor remainder of $\mathcal J$ & \mbox{Section~\ref{sec:var}} & \mbox{\hyperref[def:ER]{p.~\pageref*{def:ER}}}\\
+$h_{j,N}$ & coefficients of the expansion of the variance & \mbox{Section~\ref{sec:var}} & \mbox{\hyperref[def:hjn]{p.~\pageref*{def:hjn}}}\\
+\bottomrule
+\end{longtable}
+}
+
+\end{document}
