@@ -2,7 +2,7 @@
 
 Yitzchak Shmalo
 
-The paper is in `main.pdf`, with its source in `main.tex`. It expands the pressure of the circular Riesz gas in the
+The paper is in [`main.pdf`](main.pdf), with its source in `main.tex`. It expands the pressure of the circular Riesz gas in the
 inverse temperature, with bounds that are uniform in the number of particles, proves that the thermodynamic limit
 exists, and gives the first low-temperature coefficient.
 
